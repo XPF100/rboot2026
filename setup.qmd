@@ -27,7 +27,7 @@ Download the free RStudio Desktop from **<https://posit.co/download/rstudio-desk
 Open **RStudio** (not R). Copy the code below into the **Console** (the pane with the `>` prompt), press **Enter** and wait. It can take 5–10 minutes. If you're asked *"Do you want to install from sources?"*, type `no`.
 
 ```r
-install.packages(c("tidyverse", "broom", "gtsummary", "NHANES"))
+install.packages(c("tidyverse", "broom", "broom.helpers", "gtsummary", "NHANES"))
 ```
 
 ## 4. Check that everything works

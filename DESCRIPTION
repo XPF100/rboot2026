@@ -8,6 +8,7 @@ License: CC BY 4.0
 Imports:
     tidyverse,
     broom,
+    broom.helpers,
     gtsummary,
     NHANES,
     knitr,
