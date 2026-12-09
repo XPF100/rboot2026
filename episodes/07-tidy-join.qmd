@@ -1,6 +1,6 @@
 ---
 title: "7. Reshaping & joining data"
-subtitle: "Day 2 · 11:00 · 60 minutes (30 teaching, 30 exercises)"
+subtitle: "Day 2 · 11:30 · 60 minutes (30 teaching, 30 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}

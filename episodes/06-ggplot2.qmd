@@ -1,6 +1,6 @@
 ---
 title: "6. Visualizing data with ggplot2"
-subtitle: "Day 2 · 09:15 · 90 minutes (45 teaching, 45 exercises)"
+subtitle: "Day 2 · 10:15 · 75 minutes (40 teaching, 35 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}

@@ -26,8 +26,6 @@ This workshop follows the [Carpentries](https://carpentries.org) teaching model:
 | **Time** | 10:00 – 17:00 both days |
 | **Location** | TBA |
 | **Instructors** | Alex Edwards, MSPH |
-| **Helpers** | *TBD* |
-| **Contact** | *TBD* |
 
 ## How we work together
 
@@ -46,10 +44,9 @@ Each **lesson** (or *episode*) includes teaching time and exercise time. Times a
 <table class="table schedule">
 <thead><tr><th>Time</th><th>Session</th><th>You'll be able to…</th></tr></thead>
 <tbody>
-<tr><td>09:00</td><td>Welcome & setup check</td><td>Get every laptop working</td></tr>
-<tr><td>09:30</td><td><a href="episodes/01-intro-rstudio.html">1. Meet R and RStudio</a></td><td>Navigate RStudio, run code, create a project</td></tr>
-<tr class="break"><td>10:30</td><td>☕ Morning break</td><td></td></tr>
-<tr><td>10:45</td><td><a href="episodes/02-r-basics.html">2. R building blocks</a></td><td>Use objects, functions, vectors and missing values</td></tr>
+<tr><td>10:00</td><td>Welcome & setup check</td><td>Get every laptop working</td></tr>
+<tr><td>10:15</td><td><a href="episodes/01-intro-rstudio.html">1. Meet R and RStudio</a></td><td>Navigate RStudio, run code, create a project</td></tr>
+<tr><td>11:00</td><td><a href="episodes/02-r-basics.html">2. R building blocks</a></td><td>Use objects, functions, vectors and missing values</td></tr>
 <tr class="break"><td>12:00</td><td>🥪 Lunch</td><td></td></tr>
 <tr><td>13:00</td><td><a href="episodes/03-data-frames.html">3. Importing & exploring data</a></td><td>Read a CSV and inspect a data frame</td></tr>
 <tr><td>14:00</td><td><a href="episodes/04-dplyr.html">4. Wrangling data with dplyr</a></td><td>Select, filter, sort and create variables</td></tr>
@@ -66,16 +63,15 @@ Each **lesson** (or *episode*) includes teaching time and exercise time. Times a
 <table class="table schedule">
 <thead><tr><th>Time</th><th>Session</th><th>You'll be able to…</th></tr></thead>
 <tbody>
-<tr><td>09:00</td><td>Day 1 recap & questions</td><td>Warm up</td></tr>
-<tr><td>09:15</td><td><a href="episodes/06-ggplot2.html">6. Visualizing data with ggplot2</a></td><td>Build histograms, boxplots, scatterplots and bar charts</td></tr>
-<tr class="break"><td>10:45</td><td>☕ Morning break</td><td></td></tr>
-<tr><td>11:00</td><td><a href="episodes/07-tidy-join.html">7. Reshaping & joining data</a></td><td>Pivot surveillance data and calculate rates per 100,000</td></tr>
-<tr class="break"><td>12:00</td><td>🥪 Lunch</td><td></td></tr>
-<tr><td>13:00</td><td><a href="episodes/08-descriptive.html">8. Descriptive statistics & "Table 1"</a></td><td>Summarize a study population</td></tr>
-<tr><td>14:00</td><td><a href="episodes/09-inference.html">9. Statistical tests & regression</a></td><td>Run t-tests, chi-square, linear and logistic regression</td></tr>
-<tr class="break"><td>15:15</td><td>☕ Afternoon break</td><td></td></tr>
-<tr><td>15:30</td><td><a href="episodes/10-quarto-reports.html">10. Reproducible reports with Quarto</a></td><td>Turn your analysis into a shareable report</td></tr>
-<tr><td>16:30</td><td>Capstone, next steps & farewell</td><td>Plan where to go from here</td></tr>
+<tr><td>10:00</td><td>Day 1 recap & questions</td><td>Warm up</td></tr>
+<tr><td>10:15</td><td><a href="episodes/06-ggplot2.html">6. Visualizing data with ggplot2</a></td><td>Build histograms, boxplots, scatterplots and bar charts</td></tr>
+<tr><td>11:30</td><td><a href="episodes/07-tidy-join.html">7. Reshaping & joining data</a></td><td>Pivot surveillance data and calculate rates per 100,000</td></tr>
+<tr class="break"><td>12:30</td><td>🥪 Lunch</td><td></td></tr>
+<tr><td>13:30</td><td><a href="episodes/08-descriptive.html">8. Descriptive statistics & "Table 1"</a></td><td>Summarize a study population</td></tr>
+<tr><td>14:15</td><td><a href="episodes/09-inference.html">9. Statistical tests & regression</a></td><td>Run t-tests, chi-square, linear and logistic regression</td></tr>
+<tr class="break"><td>15:30</td><td>☕ Afternoon break</td><td></td></tr>
+<tr><td>15:45</td><td><a href="episodes/10-quarto-reports.html">10. Reproducible reports with Quarto</a></td><td>Turn your analysis into a shareable report</td></tr>
+<tr><td>16:45</td><td>Next steps & farewell</td><td>Plan where to go from here</td></tr>
 </tbody>
 </table>
 ```

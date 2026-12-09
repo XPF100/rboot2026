@@ -1,6 +1,6 @@
 ---
 title: "8. Descriptive statistics & \"Table 1\""
-subtitle: "Day 2 · 13:00 · 60 minutes (30 teaching, 30 exercises)"
+subtitle: "Day 2 · 13:30 · 45 minutes (20 teaching, 25 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}

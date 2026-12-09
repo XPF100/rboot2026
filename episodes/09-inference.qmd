@@ -1,6 +1,6 @@
 ---
 title: "9. Statistical tests & regression"
-subtitle: "Day 2 · 14:00 · 75 minutes (40 teaching, 35 exercises)"
+subtitle: "Day 2 · 14:15 · 75 minutes (40 teaching, 35 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}

@@ -1,6 +1,6 @@
 ---
 title: "2. R building blocks"
-subtitle: "Day 1 · 10:45 · 75 minutes (40 teaching, 35 exercises)"
+subtitle: "Day 1 · 11:00 · 60 minutes (30 teaching, 30 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}

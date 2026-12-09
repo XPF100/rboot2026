@@ -1,6 +1,6 @@
 ---
 title: "10. Reproducible reports with Quarto"
-subtitle: "Day 2 · 15:30 · 60 minutes (20 teaching, 40 capstone)"
+subtitle: "Day 2 · 15:45 · 60 minutes (20 teaching, 40 capstone)"
 engine: markdown
 ---
 

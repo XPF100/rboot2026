@@ -1,6 +1,6 @@
 ---
 title: "1. Meet R and RStudio"
-subtitle: "Day 1 · 09:30 · 60 minutes (35 teaching, 25 exercises)"
+subtitle: "Day 1 · 10:15 · 45 minutes (25 teaching, 20 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}
