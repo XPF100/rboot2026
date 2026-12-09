@@ -3,27 +3,32 @@ title: "3. Importing & exploring data"
 subtitle: "Day 1 · 13:00 · 60 minutes (30 teaching, 30 exercises)"
 ---
 
-::: {.callout-note icon=false}
-## 🧭 Overview
+::: {.callout-note .overview icon=false}
+## Overview
 
-**Questions**
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
 
 - How do I get a spreadsheet of data into R?
 - How do I get a quick picture of what's in a dataset?
-
-**Objectives**
+:::
+::: {.overview-col}
+#### Objectives
 
 - Download and import a CSV file with `read_csv()`.
 - Inspect a data frame with `glimpse()`, `head()`, `summary()` and friends.
 - Access a single column with `$`.
 - Save data back out to a CSV.
 :::
+::::
+:::
 
 ## Our data: NHANES
 
 The **National Health and Nutrition Examination Survey (NHANES)** is a CDC program that combines interviews with physical exams and lab tests. We'll use a teaching version from the 2009–2012 cycles: **adults aged 18 and over, one row per participant**.
 
-::: {.callout-caution}
+::: {.callout-caution .caution}
 ## A note on survey weights
 NHANES uses a complex sampling design. Proper national estimates require **survey weights** (for example with the `survey` package). Our teaching dataset doesn't include them, so treat the numbers we calculate as practice, not as official US estimates.
 :::
@@ -76,7 +81,7 @@ nhanes <- read_csv("data/nhanes_adults.csv")
 
 The message tells you how many rows and columns were read and which type was guessed for each column.
 
-::: {.callout-tip}
+::: {.callout-tip .callout-box}
 ## Paths are relative to your project
 Because we're in an RStudio Project, `"data/nhanes_adults.csv"` means "the `data` folder inside my project". No long `C:/Users/...` paths needed, and the code works on anyone's computer.
 :::
@@ -142,14 +147,14 @@ Later you'll often want to save a cleaned dataset. Use `write_csv()`, and **neve
 write_csv(nhanes, "data/nhanes_copy.csv")
 ```
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 1: First look
+::: {.callout-warning .challenge icon=false}
+## Challenge 1: First look
 
 1. How many participants and how many variables are in `nhanes`?
 2. Which columns are numeric and which are character?
 3. Which column has the most missing values? (Hint: `summary()`, or try `colSums(is.na(nhanes))`.)
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -162,8 +167,8 @@ sort(colSums(is.na(nhanes)), decreasing = TRUE)
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 2: Quick descriptives
+::: {.callout-warning .challenge icon=false}
+## Challenge 2: Quick descriptives
 
 Using `$`, find:
 
@@ -171,7 +176,7 @@ Using `$`, find:
 2. The age of the youngest and oldest participants.
 3. The number of participants in each `education` category.
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -182,8 +187,8 @@ table(nhanes$education, useNA = "ifany")
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 3: Diabetes prevalence
+::: {.callout-warning .challenge icon=false}
+## Challenge 3: Diabetes prevalence
 
 What proportion of participants report diabetes? (Hint: `nhanes$diabetes == "Yes"` gives TRUE/FALSE. What does `mean()` of that give you? Don't forget the missing values.)
 
@@ -191,7 +196,7 @@ $$
 \text{Prevalence} = \frac{\text{number with the condition}}{\text{number in the population}}
 $$
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -202,8 +207,8 @@ Roughly one in ten adults in this sample report diabetes. In the next lessons we
 :::
 :::
 
-::: {.callout-note icon=false}
-## 🔑 Key Points
+::: {.callout-note .keypoints icon=false}
+## Key Points
 
 - Use `read_csv()` with a path relative to your project to import data.
 - A data frame is a table of columns (variables) and rows (observations).

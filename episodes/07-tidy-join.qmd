@@ -3,21 +3,26 @@ title: "7. Reshaping & joining data"
 subtitle: "Day 2 · 11:00 · 60 minutes (30 teaching, 30 exercises)"
 ---
 
-::: {.callout-note icon=false}
-## 🧭 Overview
+::: {.callout-note .overview icon=false}
+## Overview
 
-**Questions**
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
 
 - What is "tidy" data, and why does it matter?
 - How do I reshape surveillance data between wide and long formats?
 - How do I combine two datasets, such as case counts and population?
-
-**Objectives**
+:::
+::: {.overview-col}
+#### Objectives
 
 - Recognize tidy and untidy data.
 - Reshape data with `pivot_longer()` and `pivot_wider()`.
 - Combine data frames with `left_join()`.
 - Calculate incidence rates per 100,000 population.
+:::
+::::
 :::
 
 ## Setup
@@ -130,17 +135,17 @@ tb_rates |>
   head(10)
 ```
 
-::: {.callout-caution}
+::: {.callout-caution .caution}
 ## Surveillance data caveat
 These are **notified** cases, so they depend on how well each country's reporting system works, and reporting practices changed over time. Large jumps between years often reflect changes in reporting rather than in disease.
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 1: Tidy or not?
+::: {.callout-warning .challenge icon=false}
+## Challenge 1: Tidy or not?
 
 Look at the built-in `table2` and `table4a` (type each name into the Console). Which tidy-data rule does each one break?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -158,12 +163,12 @@ table4a |>
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 2: Cases by age group
+::: {.callout-warning .challenge icon=false}
+## Challenge 2: Cases by age group
 
 Using `tb_long`, calculate total TB cases by `age` group for **2013**. Which age group has the most notified cases?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -176,12 +181,12 @@ tb_long |>
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 3: Plot rates over time
+::: {.callout-warning .challenge icon=false}
+## Challenge 3: Plot rates over time
 
 Plot the TB rate per 100,000 over time for **Brazil, India and South Africa**, with one coloured line per country.
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -196,12 +201,12 @@ tb_rates |>
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 4 (stretch): Checking a join
+::: {.callout-warning .challenge icon=false}
+## Challenge 4 (stretch): Checking a join
 
 Use `anti_join()` to find any country names in `tb_country_year` that **don't** appear in `population`. Why would this matter?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -214,8 +219,8 @@ Any country listed here would silently get `NA` population, and drop out of your
 :::
 :::
 
-::: {.callout-note icon=false}
-## 🔑 Key Points
+::: {.callout-note .keypoints icon=false}
+## Key Points
 
 - Tidy data has one variable per column, one observation per row and one value per cell.
 - `pivot_longer()` makes data longer (for analysis), and `pivot_wider()` makes it wider (for presenting).

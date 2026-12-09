@@ -3,20 +3,25 @@ title: "1. Meet R and RStudio"
 subtitle: "Day 1 · 09:30 · 60 minutes (35 teaching, 25 exercises)"
 ---
 
-::: {.callout-note icon=false}
-## 🧭 Overview
+::: {.callout-note .overview icon=false}
+## Overview
 
-**Questions**
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
 
 - What are R and RStudio, and why are they used in public health?
 - How do I run code and keep my work organized?
-
-**Objectives**
+:::
+::: {.overview-col}
+#### Objectives
 
 - Describe the purpose of each RStudio pane.
 - Run code in the Console and from a script.
 - Create an RStudio Project with a tidy folder structure.
 - Install and load an R package.
+:::
+::::
 :::
 
 ## Why R?
@@ -42,7 +47,7 @@ Open RStudio. You'll see four panes:
 | **Environment / History** (top right) | Objects you've created |
 | **Files / Plots / Packages / Help** (bottom right) | Browse files, view plots, read help pages |
 
-::: {.callout-tip}
+::: {.callout-tip .callout-box}
 ## If you only see three panes
 Open a new script: **File → New File → R Script**. That's the Source pane.
 :::
@@ -107,7 +112,7 @@ Type this into your script:
 
 To run a line, put your cursor on it and press **Ctrl + Enter** (Windows/Linux) or **Cmd + Return** (Mac). The code is sent to the Console.
 
-::: {.callout-tip}
+::: {.callout-tip .callout-box}
 ## Comment generously
 Comments explain *why* you did something. Your colleagues, and you in six months, will thank you.
 :::
@@ -137,12 +142,12 @@ You installed packages during setup. Load the tidyverse now:
 library(tidyverse)
 ```
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 1: Calculate BMI
+::: {.callout-warning .challenge icon=false}
+## Challenge 1: Calculate BMI
 
 A patient weighs 68 kg and is 162 cm tall. Write a line in your script that calculates their BMI. (Hint: convert centimetres to metres first.)
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 $$
@@ -157,8 +162,8 @@ About 25.9.
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 2: Read an error message
+::: {.callout-warning .challenge icon=false}
+## Challenge 2: Read an error message
 
 Run each of these. What does each error message tell you?
 
@@ -168,7 +173,7 @@ Sqrt(16)
 library(tidyvers)
 ```
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 - `sqrt(16` is missing a closing parenthesis. The Console shows `+`, meaning R is waiting for you to finish. Press **Esc** to cancel.
@@ -177,12 +182,12 @@ library(tidyvers)
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 3: Explore the Help pane
+::: {.callout-warning .challenge icon=false}
+## Challenge 3: Explore the Help pane
 
 Look up the help page for `round()`. How would you round 3.14159 to two decimal places?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -191,8 +196,8 @@ round(3.14159, digits = 2)
 :::
 :::
 
-::: {.callout-note icon=false}
-## 🔑 Key Points
+::: {.callout-note .keypoints icon=false}
+## Key Points
 
 - R is the language. RStudio is the program that makes it easier to use.
 - Write code in **scripts** so your work is saved and reproducible.

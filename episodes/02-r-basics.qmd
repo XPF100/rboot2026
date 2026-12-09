@@ -3,22 +3,27 @@ title: "2. R building blocks"
 subtitle: "Day 1 · 10:45 · 75 minutes (40 teaching, 35 exercises)"
 ---
 
-::: {.callout-note icon=false}
-## 🧭 Overview
+::: {.callout-note .overview icon=false}
+## Overview
 
-**Questions**
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
 
 - How do I store values and reuse them?
 - What are functions, vectors and data types?
 - How does R handle missing data?
-
-**Objectives**
+:::
+::: {.overview-col}
+#### Objectives
 
 - Assign values to objects with `<-`.
 - Call functions with arguments.
 - Create and subset vectors.
 - Recognize numeric, character, logical and factor data.
 - Handle `NA` values in calculations.
+:::
+::::
 :::
 
 ## Objects and assignment
@@ -35,7 +40,7 @@ bmi
 
 The objects now appear in your **Environment** pane. If we update `weight_kg`, `bmi` does **not** change automatically. We'd have to rerun that line. That's another reason to keep code in scripts.
 
-::: {.callout-tip}
+::: {.callout-tip .callout-box}
 ## Naming objects
 - Use descriptive names: `weight_kg` beats `x`.
 - Use `snake_case` (lowercase words joined by underscores).
@@ -149,13 +154,13 @@ is.na(sbp_missing)
 sum(is.na(sbp_missing))
 ```
 
-::: {.callout-caution}
+::: {.callout-caution .caution}
 ## `NA` is contagious
 Almost any calculation involving `NA` returns `NA`. This is a feature, not a bug: R won't silently drop data without being told. Always check how much is missing before you analyse.
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 1: Patient ages
+::: {.callout-warning .challenge icon=false}
+## Challenge 1: Patient ages
 
 Create a vector `age` with these ages: 34, 71, 52, 68, 45, 80, 29, 66.
 
@@ -163,7 +168,7 @@ Create a vector `age` with these ages: 34, 71, 52, 68, 45, 80, 29, 66.
 2. How many patients are 65 or older?
 3. What *proportion* are 65 or older?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -177,8 +182,8 @@ Four of the eight patients (50%) are 65 or older.
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 2: Mixing types
+::: {.callout-warning .challenge icon=false}
+## Challenge 2: Mixing types
 
 What happens when you mix types in one vector? Predict, then check with `class()`:
 
@@ -188,7 +193,7 @@ mix1 <- c(1, 2, "three")
 mix2 <- c(1, TRUE, FALSE)
 ```
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -204,12 +209,12 @@ A vector can hold only one type, so R **coerces** everything to the most flexibl
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 3: Combining conditions
+::: {.callout-warning .challenge icon=false}
+## Challenge 3: Combining conditions
 
 Using `sbp` and `sex` from above, find the SBP values for **female** patients with SBP **of 130 or more**.
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -218,8 +223,8 @@ sbp[sex == "female" & sbp >= 130]
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 4: Missing values
+::: {.callout-warning .challenge icon=false}
+## Challenge 4: Missing values
 
 ```{r}
 glucose <- c(95, 110, NA, 126, 88, NA, 140)
@@ -228,7 +233,7 @@ glucose <- c(95, 110, NA, 126, 88, NA, 140)
 1. How many values are missing?
 2. What is the median glucose, ignoring missing values?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -238,8 +243,8 @@ median(glucose, na.rm = TRUE)
 :::
 :::
 
-::: {.callout-note icon=false}
-## 🔑 Key Points
+::: {.callout-note .keypoints icon=false}
+## Key Points
 
 - Assign values to objects with `<-`.
 - Functions take arguments: `function(argument = value)`.

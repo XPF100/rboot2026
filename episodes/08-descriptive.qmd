@@ -3,19 +3,24 @@ title: "8. Descriptive statistics & \"Table 1\""
 subtitle: "Day 2 · 13:00 · 60 minutes (30 teaching, 30 exercises)"
 ---
 
-::: {.callout-note icon=false}
-## 🧭 Overview
+::: {.callout-note .overview icon=false}
+## Overview
 
-**Questions**
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
 
 - How do I describe a study population?
 - How do I make a publication-ready "Table 1" without copying numbers by hand?
-
-**Objectives**
+:::
+::: {.overview-col}
+#### Objectives
 
 - Calculate the mean, SD, median and IQR, overall and by group.
 - Calculate counts and percentages for categorical variables.
 - Build a formatted Table 1 with `gtsummary::tbl_summary()`.
+:::
+::::
 :::
 
 ## Setup
@@ -135,17 +140,17 @@ nhanes |>
 
 Participants with missing `diabetes` are dropped from the stratified table (gtsummary prints a message telling you so). We'll unpack what those p-values mean in the next lesson.
 
-::: {.callout-tip}
+::: {.callout-tip .callout-box}
 ## Getting it into Word
 `as_gt()` and `gt::gtsave("table1.docx")`, or `as_flex_table()` with the flextable package, will export the table. Even better, put it in a Quarto report (Lesson 10) and it updates automatically when your data changes.
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 1: Skewed or symmetric?
+::: {.callout-warning .challenge icon=false}
+## Challenge 1: Skewed or symmetric?
 
 Calculate the mean and the median of `poverty_ratio`. Then make a quick histogram. Which summary would you report, and why?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -163,12 +168,12 @@ The distribution isn't symmetric (it's capped at 5 in NHANES, so a spike piles u
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 2: Percentages within groups
+::: {.callout-warning .challenge icon=false}
+## Challenge 2: Percentages within groups
 
 What percentage of each `race_eth` group rates their health as **Fair** or **Poor**?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -184,12 +189,12 @@ nhanes |>
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 3: Your own Table 1
+::: {.callout-warning .challenge icon=false}
+## Challenge 3: Your own Table 1
 
 Create a Table 1 stratified by **`smoke100`** (ever smoker) that includes age, sex, education, BMI, systolic BP and self-rated health. Show continuous variables as mean (SD), give the rows readable labels, and add p-values.
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -212,8 +217,8 @@ nhanes |>
 :::
 :::
 
-::: {.callout-note icon=false}
-## 🔑 Key Points
+::: {.callout-note .keypoints icon=false}
+## Key Points
 
 - Report the mean (SD) for symmetric data and the median (IQR) for skewed data.
 - `count()` + `mutate(pct = n / sum(n) * 100)` gives percentages. Add `group_by()` for within-group percentages.

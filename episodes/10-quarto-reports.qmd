@@ -4,20 +4,25 @@ subtitle: "Day 2 · 15:30 · 60 minutes (20 teaching, 40 capstone)"
 engine: markdown
 ---
 
-::: {.callout-note icon=false}
-## 🧭 Overview
+::: {.callout-note .overview icon=false}
+## Overview
 
-**Questions**
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
 
 - How do I share my analysis without copying and pasting results into Word?
 - How do I make a report that updates itself when the data changes?
-
-**Objectives**
+:::
+::: {.overview-col}
+#### Objectives
 
 - Create a Quarto document that combines text, code and output.
 - Use code chunks, chunk options and inline code.
 - Render a report to HTML and Word.
 - Complete a mini capstone analysis.
+:::
+::::
 :::
 
 ## The copy-paste problem
@@ -126,7 +131,7 @@ format:
   docx: default
 ````
 
-::: {.callout-tip}
+::: {.callout-tip .callout-box}
 ## Render from a clean slate
 Quarto runs your document in a **fresh R session**, so every package and dataset must be loaded *inside* the document. If it works in your Console but fails when you render, you probably created something interactively that isn't in the file. That's reproducibility catching a problem for you!
 :::
@@ -144,7 +149,7 @@ Put the whole workshop together. In `diabetes-report.qmd`, build a short report 
 7. **Interprets** the results in two or three sentences of plain language.
 8. **Hides** the code (`echo: false`) and renders to **both** HTML and Word.
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## A starter template (peek if you need it)
 
 ````markdown
@@ -233,8 +238,8 @@ glm(diabetes ~ age + sex + bmi_cat, data = nhanes, family = binomial) |>
 
 Please complete the **post-workshop survey**. Your feedback shapes the next workshop. Thank you!
 
-::: {.callout-note icon=false}
-## 🔑 Key Points
+::: {.callout-note .keypoints icon=false}
+## Key Points
 
 - Quarto documents combine narrative, code and output in one reproducible file.
 - Chunk options (`#| echo: false`, and others) control what readers see.

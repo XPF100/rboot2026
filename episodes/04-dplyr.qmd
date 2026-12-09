@@ -3,20 +3,25 @@ title: "4. Wrangling data with dplyr"
 subtitle: "Day 1 · 14:00 · 75 minutes (40 teaching, 35 exercises)"
 ---
 
-::: {.callout-note icon=false}
-## 🧭 Overview
+::: {.callout-note .overview icon=false}
+## Overview
 
-**Questions**
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
 
 - How do I choose the columns and rows I need?
 - How do I create new variables?
 - How do I chain several steps together readably?
-
-**Objectives**
+:::
+::: {.overview-col}
+#### Objectives
 
 - Use `select()`, `filter()`, `arrange()`, `mutate()` and `count()`.
 - Chain steps together with the pipe `|>`.
 - Save the result of a pipeline to a new object.
+:::
+::::
 :::
 
 ## Setup
@@ -71,7 +76,7 @@ Use `%in%` to match any of several values:
 filter(nhanes, health_gen %in% c("Fair", "Poor"))
 ```
 
-::: {.callout-caution}
+::: {.callout-caution .caution}
 ## `=` vs `==`
 `=` sets an argument. `==` *tests* equality. `filter(nhanes, sex = "female")` gives an error that helpfully suggests `==`.
 :::
@@ -98,7 +103,7 @@ nhanes |>
 
 Shortcut: **Ctrl + Shift + M** (Windows) or **Cmd + Shift + M** (Mac).
 
-::: {.callout-tip}
+::: {.callout-tip .callout-box}
 ## `|>` or `%>%`?
 You'll see both online. `%>%` comes from the magrittr package and `|>` is built into R (4.1+). For everything we do, they behave the same.
 :::
@@ -155,12 +160,12 @@ nhanes_older <- nhanes |>
 nrow(nhanes_older)
 ```
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 1: Select and filter
+::: {.callout-warning .challenge icon=false}
+## Challenge 1: Select and filter
 
 Create a data frame of participants who **currently smoke** (`smoke_now == "Yes"`), keeping only `id`, `age`, `sex` and `smoke_now`. How many are there?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -173,12 +178,12 @@ nrow(smokers)
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 2: Pipe it together
+::: {.callout-warning .challenge icon=false}
+## Challenge 2: Pipe it together
 
 Find the 5 participants with the **highest total cholesterol** among those **aged 40 to 59**. Show their `id`, `age`, `sex` and `tot_chol`. (Hint: `head(5)` or `slice_max()`.)
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -200,8 +205,8 @@ nhanes |>
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 3: Mutate
+::: {.callout-warning .challenge icon=false}
+## Challenge 3: Mutate
 
 Total cholesterol is in mmol/L, but US clinicians use mg/dL. Create a new column `tot_chol_mgdl` using the conversion below, then count how many participants have total cholesterol of **240 mg/dL or more** (the "high" threshold).
 
@@ -209,7 +214,7 @@ $$
 \text{mg/dL} = \text{mmol/L} \times 38.67
 $$
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -221,12 +226,12 @@ nhanes |>
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 4: Count
+::: {.callout-warning .challenge icon=false}
+## Challenge 4: Count
 
 How many participants are in each combination of `race_eth` and `phys_active`?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -235,8 +240,8 @@ nhanes |> count(race_eth, phys_active)
 :::
 :::
 
-::: {.callout-note icon=false}
-## 🔑 Key Points
+::: {.callout-note .keypoints icon=false}
+## Key Points
 
 - `select()` picks columns, `filter()` picks rows, `arrange()` sorts, `mutate()` creates variables and `count()` tallies.
 - The pipe `|>` chains steps. Read it as "and then".

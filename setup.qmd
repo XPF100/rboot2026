@@ -5,7 +5,7 @@ subtitle: "Please complete before Day 1 (about 20–30 minutes)"
 
 You'll need **R** (the language), **RStudio** (the program you'll type in) and a handful of **R packages**. All are free.
 
-::: {.callout-caution}
+::: {.callout-caution .caution}
 ## Work laptop?
 Many organizations block software installs. If you can't install, ask your IT team in advance, or use the free cloud option [Posit Cloud](https://posit.cloud). It runs RStudio in your web browser. If you use Posit Cloud you can skip steps 1 and 2.
 :::
@@ -42,7 +42,7 @@ cat("You're ready for the workshop!\n")
 
 If you see `You're ready for the workshop!`, you're done. Messages about "Attaching core tidyverse packages" and "Conflicts" are normal.
 
-::: {.callout-tip}
+::: {.callout-tip .callout-box}
 ## Stuck?
 Take a screenshot of the error and email the instructors before the workshop, or arrive 30 minutes early on Day 1 and a helper will sort it out with you.
 :::

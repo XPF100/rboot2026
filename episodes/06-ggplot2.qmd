@@ -3,20 +3,25 @@ title: "6. Visualizing data with ggplot2"
 subtitle: "Day 2 · 09:15 · 90 minutes (45 teaching, 45 exercises)"
 ---
 
-::: {.callout-note icon=false}
-## 🧭 Overview
+::: {.callout-note .overview icon=false}
+## Overview
 
-**Questions**
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
 
 - How do I make clear, attractive plots in R?
 - Which plot suits which kind of variable?
-
-**Objectives**
+:::
+::: {.overview-col}
+#### Objectives
 
 - Explain the "grammar of graphics": data, aesthetics and geoms.
 - Create histograms, boxplots, scatterplots and bar charts.
 - Use colour, facets, labels and themes.
 - Save a plot with `ggsave()`.
+:::
+::::
 :::
 
 ## Setup
@@ -67,7 +72,7 @@ ggplot(nhanes, aes(x = bmi)) +
   geom_histogram(binwidth = 1, fill = "steelblue", colour = "white")
 ```
 
-::: {.callout-tip}
+::: {.callout-tip .callout-box}
 ## That warning
 `Removed rows containing non-finite values` means some rows had `NA` for BMI, and ggplot skipped them. Good to know, not an error.
 :::
@@ -86,7 +91,7 @@ ggplot(nhanes |> drop_na(bmi_cat), aes(x = bmi_cat, y = bp_sys, fill = bmi_cat))
   geom_boxplot(show.legend = FALSE)
 ```
 
-::: {.callout-caution}
+::: {.callout-caution .caution}
 ## Inside vs outside `aes()`
 - **Inside** `aes()`: the setting *depends on the data* (`aes(fill = sex)`).
 - **Outside** `aes()`: a fixed setting for everything (`fill = "steelblue"`).
@@ -165,12 +170,12 @@ ggplot(nhanes, aes(x = bmi)) +
 ggsave("figures/diabetes_by_bmi.png", width = 7, height = 4.5, dpi = 300)
 ```
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 1: Sleep
+::: {.callout-warning .challenge icon=false}
+## Challenge 1: Sleep
 
 Make a histogram of `sleep_hrs` with `binwidth = 1`. What's the most common amount of sleep?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -182,12 +187,12 @@ You should see the tallest bars around 6 to 8 hours, with 7 hours the most commo
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 2: Boxplot
+::: {.callout-warning .challenge icon=false}
+## Challenge 2: Boxplot
 
 Create a boxplot of `bmi` by `education`, with boxes filled by `education`. Remove participants missing education first. Add a title and axis labels. Bonus: add `coord_flip()`. What does it do?
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -204,12 +209,12 @@ nhanes |>
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 3: Scatterplot
+::: {.callout-warning .challenge icon=false}
+## Challenge 3: Scatterplot
 
 Plot `weight_kg` (x) against `bp_sys` (y), colour the points by `diabetes`, and add a straight-line fit with `geom_smooth(method = "lm")`.
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -224,12 +229,12 @@ nhanes |>
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 4: Prevalence by two groups
+::: {.callout-warning .challenge icon=false}
+## Challenge 4: Prevalence by two groups
 
 Calculate the prevalence of physical activity (`phys_active == "Yes"`) by `education` **and** `sex`, then make a bar chart with education on the x-axis and bars filled by sex. Use `geom_col(position = "dodge")` to put the bars side by side.
 
-::: {.callout-tip collapse="true"}
+::: {.callout-tip .solution collapse="true"}
 ## Solution
 
 ```{r}
@@ -248,14 +253,14 @@ ggplot(active, aes(x = education, y = pct_active, fill = sex)) +
 :::
 :::
 
-::: {.callout-warning icon=false}
-## 💪 Challenge 5 (stretch): Your own plot
+::: {.callout-warning .challenge icon=false}
+## Challenge 5 (stretch): Your own plot
 
 Pick any question about this dataset. Make a plot to answer it, polish it with labels and a theme, and save it to `figures/`. Share it with your neighbour.
 :::
 
-::: {.callout-note icon=false}
-## 🔑 Key Points
+::: {.callout-note .keypoints icon=false}
+## Key Points
 
 - ggplot builds plots in layers: `ggplot(data, aes(...)) + geom_...()`.
 - Use histograms for one continuous variable, boxplots for continuous by category, scatterplots for two continuous variables, and bar charts for categories.

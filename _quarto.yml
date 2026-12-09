@@ -63,15 +63,12 @@ website:
       - reference.qmd
       - instructor-notes.qmd
   page-footer:
-    left: "Lesson content licensed [CC BY 4.0](LICENSE.md). Inspired by The Carpentries teaching model."
+    left: "Lesson content licensed [CC BY 4.0](/LICENSE.md). Inspired by The Carpentries teaching model."
     right: "Built with [Quarto](https://quarto.org)"
 
 format:
   html:
-    theme:
-      light: flatly
-      dark: darkly
-    css: styles.css
+    theme: [cosmo, theme.scss]
     toc: true
     toc-depth: 3
     code-copy: true
