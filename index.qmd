@@ -22,10 +22,10 @@ This workshop follows the [Carpentries](https://carpentries.org) teaching model:
 
 | | |
 |---|---|
-| **Dates** | *TBD: edit `index.qmd`* |
-| **Time** | 9:00 – 17:00 both days |
-| **Location** | *TBD* |
-| **Instructors** | *TBD* |
+| **Dates** | Monday 12/14 – Tuesday 12/15 |
+| **Time** | 10:00 – 17:00 both days |
+| **Location** | TBA |
+| **Instructors** | Alex Edwards, MSPH |
 | **Helpers** | *TBD* |
 | **Contact** | *TBD* |
 
