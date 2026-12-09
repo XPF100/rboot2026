@@ -1,0 +1,14 @@
+Package: rworkshop
+Title: R for Public Health - Zero to Hero Workshop Website
+Version: 1.0.0
+Description: Lesson website for a two-day introductory R workshop for public
+    health professionals. This file only lists the R packages needed to render
+    the site; it is not an R package.
+License: CC BY 4.0
+Imports:
+    tidyverse,
+    broom,
+    gtsummary,
+    NHANES,
+    knitr,
+    rmarkdown

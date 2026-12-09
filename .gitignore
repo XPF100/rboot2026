@@ -1,0 +1,9 @@
+/.quarto/
+/_site/
+/_freeze/
+.Rproj.user/
+.Rhistory
+.RData
+.DS_Store
+*_files/
+/data/*.csv

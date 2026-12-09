@@ -1,0 +1,243 @@
+---
+title: "10. Reproducible reports with Quarto"
+subtitle: "Day 2 · 15:30 · 60 minutes (20 teaching, 40 capstone)"
+engine: markdown
+---
+
+::: {.callout-note icon=false}
+## 🧭 Overview
+
+**Questions**
+
+- How do I share my analysis without copying and pasting results into Word?
+- How do I make a report that updates itself when the data changes?
+
+**Objectives**
+
+- Create a Quarto document that combines text, code and output.
+- Use code chunks, chunk options and inline code.
+- Render a report to HTML and Word.
+- Complete a mini capstone analysis.
+:::
+
+## The copy-paste problem
+
+A typical workflow is: run the analysis, copy the numbers into Word, paste the figures, and email it out. Then the data gets updated, and you do it all again (and hope you didn't miss a number).
+
+**Quarto** documents (`.qmd`) combine your **narrative**, **code** and **results** in one file. Click **Render** and you get a finished HTML, Word or PDF report, with every number and figure generated fresh from the data. (This website is built with Quarto too!)
+
+## Create your first Quarto document
+
+1. **File → New File → Quarto Document…**
+2. Give it a title, such as *"Diabetes in NHANES adults"*, and your name. Leave HTML selected.
+3. Uncheck **"Use visual markdown editor"** for now (you can switch any time).
+4. Click **Create**, then save it in your project as `diabetes-report.qmd`.
+5. Click **Render**. 🎉
+
+## Anatomy of a .qmd file
+
+A Quarto document has three ingredients:
+
+**1. The YAML header** (settings, between `---` lines):
+
+````markdown
+---
+title: "Diabetes in NHANES adults"
+author: "Your Name"
+date: today
+format: html
+---
+````
+
+**2. Text written in Markdown:**
+
+````markdown
+## Background
+
+Diabetes is a **major** public health concern. In this report we:
+
+- describe the study population
+- estimate prevalence by BMI category
+````
+
+**3. Code chunks**, which run R code and show the output:
+
+````markdown
+```{r}
+library(tidyverse)
+nhanes <- read_csv("data/nhanes_adults.csv")
+```
+````
+
+Insert a chunk with **Ctrl + Alt + I** (Windows) or **Cmd + Option + I** (Mac).
+
+## Chunk options
+
+Options go at the top of a chunk, each on a line starting with `#|`:
+
+````markdown
+```{r}
+#| label: fig-bmi
+#| echo: false
+#| fig-cap: "Distribution of BMI among adults"
+
+ggplot(nhanes, aes(x = bmi)) +
+  geom_histogram(binwidth = 1)
+```
+````
+
+| Option | Effect |
+|---|---|
+| `echo: false` | Hide the code and show only the output, which suits non-technical readers |
+| `message: false` / `warning: false` | Hide package messages and warnings |
+| `eval: false` | Show the code without running it |
+| `fig-cap:` | Add a figure caption |
+
+Set an option for the **whole document** in the YAML:
+
+````markdown
+---
+title: "Diabetes in NHANES adults"
+format: html
+execute:
+  echo: false
+  message: false
+---
+````
+
+## Inline code: numbers that update themselves
+
+Put results right in your sentences with inline R code:
+
+````markdown
+The study included `r nrow(nhanes)` adults, with a mean age of
+`r round(mean(nhanes$age), 1)` years.
+````
+
+When you render, the code is replaced with the actual numbers. If the data changes, so does the sentence.
+
+## Other formats
+
+Change `format: html` to `format: docx` to get a **Word document** your colleagues can edit. Or produce both at once:
+
+````markdown
+format:
+  html: default
+  docx: default
+````
+
+::: {.callout-tip}
+## Render from a clean slate
+Quarto runs your document in a **fresh R session**, so every package and dataset must be loaded *inside* the document. If it works in your Console but fails when you render, you probably created something interactively that isn't in the file. That's reproducibility catching a problem for you!
+:::
+
+## 🏆 Capstone: your first reproducible report
+
+Put the whole workshop together. In `diabetes-report.qmd`, build a short report that:
+
+1. **Loads** the tidyverse and gtsummary packages and the NHANES data.
+2. **Describes** the data in a sentence using inline code (number of participants, mean age).
+3. **Creates** the BMI category variable (Lesson 5).
+4. **Shows** a Table 1 stratified by diabetes status (Lesson 8).
+5. **Plots** diabetes prevalence by BMI category with good labels (Lesson 6).
+6. **Fits** a logistic regression for diabetes and shows a `tbl_regression()` table (Lesson 9).
+7. **Interprets** the results in two or three sentences of plain language.
+8. **Hides** the code (`echo: false`) and renders to **both** HTML and Word.
+
+::: {.callout-tip collapse="true"}
+## A starter template (peek if you need it)
+
+````markdown
+---
+title: "Diabetes and BMI among US adults"
+author: "Your Name"
+date: today
+format:
+  html: default
+  docx: default
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(gtsummary)
+
+nhanes <- read_csv("data/nhanes_adults.csv") |>
+  mutate(
+    bmi_cat = case_when(
+      bmi < 18.5 ~ "Underweight",
+      bmi < 25   ~ "Normal",
+      bmi < 30   ~ "Overweight",
+      bmi >= 30  ~ "Obese"
+    ),
+    bmi_cat = factor(bmi_cat, levels = c("Underweight", "Normal", "Overweight", "Obese")),
+    diabetes = factor(diabetes, levels = c("No", "Yes"))
+  )
+```
+
+## Study population
+
+We analysed `r nrow(nhanes)` adults from NHANES 2009–2012
+(mean age `r round(mean(nhanes$age), 1)` years).
+
+```{r}
+#| label: tbl-one
+nhanes |>
+  select(diabetes, age, sex, bmi_cat) |>
+  tbl_summary(by = diabetes, missing = "no") |>
+  add_p()
+```
+
+## Diabetes prevalence by BMI
+
+```{r}
+#| label: fig-prev
+#| fig-cap: "Self-reported diabetes by BMI category"
+nhanes |>
+  drop_na(diabetes, bmi_cat) |>
+  group_by(bmi_cat) |>
+  summarize(prevalence = mean(diabetes == "Yes") * 100) |>
+  ggplot(aes(x = bmi_cat, y = prevalence)) +
+  geom_col(fill = "darkorange") +
+  labs(x = "BMI category", y = "Diabetes (%)") +
+  theme_minimal()
+```
+
+## Adjusted associations
+
+```{r}
+#| label: tbl-model
+glm(diabetes ~ age + sex + bmi_cat, data = nhanes, family = binomial) |>
+  tbl_regression(exponentiate = TRUE)
+```
+
+## Interpretation
+
+*Write two or three sentences here.*
+````
+:::
+
+## Workshop wrap-up 🎓
+
+**You did it.** In two days you've gone from your first line of R to a fully reproducible analysis report. That's the workflow many professional analysts use every day.
+
+**Keep the momentum going:**
+
+- Use R for **one small real task at work** this week, even something you'd normally do in Excel.
+- Bookmark the [Reference page](../reference.qmd) for cheatsheets and next-step resources.
+- Find your people: an R user group, R-Ladies chapter or the R Epidemiologists community.
+
+Please complete the **post-workshop survey**. Your feedback shapes the next workshop. Thank you!
+
+::: {.callout-note icon=false}
+## 🔑 Key Points
+
+- Quarto documents combine narrative, code and output in one reproducible file.
+- Chunk options (`#| echo: false`, and others) control what readers see.
+- Inline code keeps numbers in your text in sync with the data.
+- Render to HTML, Word or PDF from the same source.
+:::

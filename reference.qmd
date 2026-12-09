@@ -1,0 +1,129 @@
+---
+title: "Reference"
+subtitle: "Cheatsheet, glossary and where to go next"
+---
+
+## Quick cheatsheet
+
+### Basics
+
+| Code | What it does |
+|---|---|
+| `x <- 5` | Assign a value to an object |
+| `c(1, 2, 3)` | Combine values into a vector |
+| `mean(x, na.rm = TRUE)` | Mean, ignoring missing values |
+| `sum(x > 10)` / `mean(x > 10)` | Count / proportion meeting a condition |
+| `is.na(x)` | Which values are missing |
+| `?function_name` | Open the help page |
+| `install.packages("pkg")` | Install a package (once) |
+| `library(pkg)` | Load a package (each session) |
+
+### Importing and exploring
+
+| Code | What it does |
+|---|---|
+| `read_csv("data/file.csv")` | Import a CSV |
+| `glimpse(df)` | Every column, its type and first values |
+| `summary(df)` | Quick summary, including missing values |
+| `df$col` | Extract one column |
+| `table(df$col, useNA = "ifany")` | Frequency table |
+| `write_csv(df, "data/out.csv")` | Save a CSV |
+
+### dplyr and tidyr
+
+Each verb takes a data frame first, so you can write `select(df, a, b)` or chain steps with the pipe: `df |> select(a, b)`.
+
+| Code | What it does |
+|---|---|
+| `select(df, a, b)` | Keep columns |
+| `filter(df, age >= 65)` | Keep rows |
+| `arrange(df, desc(x))` | Sort |
+| `mutate(df, new = x / 100)` | Create or modify a column |
+| `count(df, group)` | Count rows per group |
+| `group_by(df, g)` then `summarize(m = mean(x))` | Summary per group |
+| `case_when(cond1 ~ "A", cond2 ~ "B")` | Recode with conditions |
+| `factor(x, levels = c(...))` | Set category order |
+| `drop_na(df, x, y)` | Drop rows missing x or y |
+| `pivot_longer()` / `pivot_wider()` | Reshape |
+| `left_join(x, y, by = "key")` | Combine tables |
+
+### ggplot2
+
+```r
+ggplot(df, aes(x = var1, y = var2, colour = group)) +
+  geom_point() +              # or geom_histogram(), geom_boxplot(), geom_col(), geom_line()
+  facet_wrap(~ var3) +
+  labs(title = "", x = "", y = "") +
+  theme_minimal()
+
+ggsave("figures/plot.png", width = 7, height = 4.5, dpi = 300)
+```
+
+### Statistics
+
+| Code | What it does |
+|---|---|
+| `t.test(y ~ group, data = df)` | Two-sample t-test |
+| `chisq.test(table(df$a, df$b))` | Chi-square test |
+| `lm(y ~ x1 + x2, data = df)` | Linear regression |
+| `glm(y ~ x1 + x2, data = df, family = binomial)` | Logistic regression |
+| `broom::tidy(model, conf.int = TRUE)` | Model results as a data frame |
+| `tbl_summary(df, by = group)` | Table 1 |
+| `tbl_regression(model, exponentiate = TRUE)` | Regression table (ORs) |
+
+### Key formulas
+
+$$
+\text{BMI} = \frac{\text{kg}}{\text{m}^2}
+\qquad
+\text{Prevalence}\ (\%) = \frac{\text{cases}}{\text{population}} \times 100
+\qquad
+\text{Rate per 100{,}000} = \frac{\text{cases}}{\text{population}} \times 100{,}000
+$$
+
+## Glossary
+
+- **Argument:** an input to a function, such as `digits` in `round(x, digits = 1)`.
+- **Data frame / tibble:** a table where columns are variables and rows are observations.
+- **Factor:** a categorical variable with a fixed set of levels in a set order.
+- **Function:** a named piece of code that takes inputs and returns an output.
+- **NA:** R's marker for a missing value.
+- **Package:** a bundle of functions (and sometimes data) that extends R.
+- **Pipe (`|>`):** passes the result on its left into the function on its right ("and then").
+- **Project:** an RStudio folder setup that keeps an analysis self-contained.
+- **Reproducible:** someone else (or future you) can rerun your code and get the same results.
+- **Tidy data:** one variable per column, one observation per row, one value per cell.
+- **Vector:** a sequence of values of the same type.
+
+## Where to go next
+
+**Free books**
+
+- [R for Data Science (2e)](https://r4ds.hadley.nz/): the definitive guide to the tidyverse.
+- [The Epidemiologist R Handbook](https://epirhandbook.com/): a huge, practical reference written for public health, covering outbreaks, surveys, GIS, dashboards and more.
+- [HealthyR: R for Health Data Analysis](https://argoshare.is.ed.ac.uk/healthyr_book/): a gentle, health-focused book.
+- [Quarto guide](https://quarto.org/docs/guide/): everything about reports, slides and websites.
+
+**Cheatsheets:** [Posit cheatsheets](https://posit.co/resources/cheatsheets/) for dplyr, ggplot2, tidyr, Quarto and more.
+
+**Practice and community**
+
+- [TidyTuesday](https://github.com/rfordatascience/tidytuesday): a new dataset every week to practise on.
+- [R-Ladies](https://www.rladies.org/) chapters and local R user groups.
+- [Posit Community](https://forum.posit.co/): a friendly Q&A forum.
+
+**Packages worth exploring for public health**
+
+| Package | For |
+|---|---|
+| `survey` / `srvyr` | Complex survey data (properly weighted NHANES, BRFSS, YRBS…) |
+| `janitor` | Cleaning messy column names, quick tabulations |
+| `lubridate` | Working with dates |
+| `sf` / `tmap` | Maps and spatial data |
+| `incidence2`, `epitools` | Epidemic curves and epidemiologic measures |
+| `flextable` / `gt` | Formatted tables for Word and HTML |
+
+## Data sources
+
+- **NHANES:** U.S. Centers for Disease Control and Prevention, National Center for Health Statistics. National Health and Nutrition Examination Survey, 2009–2012. Accessed via the [`NHANES` R package](https://cran.r-project.org/package=NHANES) (Pruim, 2015). Public domain. *A resampled teaching version without survey weights, so it isn't nationally representative.*
+- **TB data:** World Health Organization Global Tuberculosis Report data, distributed as `who2` and `population` in the [`tidyr`](https://tidyr.tidyverse.org/) package.

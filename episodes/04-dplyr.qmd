@@ -1,0 +1,244 @@
+---
+title: "4. Wrangling data with dplyr"
+subtitle: "Day 1 · 14:00 · 75 minutes (40 teaching, 35 exercises)"
+---
+
+::: {.callout-note icon=false}
+## 🧭 Overview
+
+**Questions**
+
+- How do I choose the columns and rows I need?
+- How do I create new variables?
+- How do I chain several steps together readably?
+
+**Objectives**
+
+- Use `select()`, `filter()`, `arrange()`, `mutate()` and `count()`.
+- Chain steps together with the pipe `|>`.
+- Save the result of a pipeline to a new object.
+:::
+
+## Setup
+
+Start a new script, `scripts/wrangling.R`:
+
+```{r}
+library(tidyverse)
+nhanes <- read_csv("data/nhanes_adults.csv")
+```
+
+## dplyr: verbs for data
+
+`dplyr` gives you a small set of **verbs**. Each one does one job, and they all work the same way: **data first**, then what to do, returning a **new data frame**.
+
+| Verb | Does |
+|---|---|
+| `select()` | Pick **columns** |
+| `filter()` | Pick **rows** that meet a condition |
+| `arrange()` | **Sort** rows |
+| `mutate()` | Create or change **columns** |
+| `count()` | **Count** rows by category |
+
+## `select()`: choose columns
+
+```{r}
+select(nhanes, id, sex, age, bmi)
+```
+
+Helpful extras:
+
+```{r}
+select(nhanes, id, starts_with("bp_"))   # columns whose names start with "bp_"
+select(nhanes, -marital, -hh_income)    # everything except these
+```
+
+## `filter()`: choose rows
+
+```{r}
+filter(nhanes, age >= 65)
+```
+
+Combine conditions with `&` (and) and `|` (or), or list them with commas (commas also mean *and*):
+
+```{r}
+filter(nhanes, sex == "female", diabetes == "Yes")
+```
+
+Use `%in%` to match any of several values:
+
+```{r}
+filter(nhanes, health_gen %in% c("Fair", "Poor"))
+```
+
+::: {.callout-caution}
+## `=` vs `==`
+`=` sets an argument. `==` *tests* equality. `filter(nhanes, sex = "female")` gives an error that helpfully suggests `==`.
+:::
+
+## The pipe `|>`: chain steps
+
+What if we want older women's BMI, sorted? Nesting functions gets ugly fast:
+
+```{r}
+#| eval: false
+arrange(select(filter(nhanes, sex == "female", age >= 65), id, age, bmi), bmi)
+```
+
+The **pipe** `|>` takes the result on its left and passes it as the first argument to the function on its right. Read it as **"and then"**:
+
+```{r}
+nhanes |>
+  filter(sex == "female", age >= 65) |>
+  select(id, age, bmi) |>
+  arrange(bmi)
+```
+
+*Take nhanes, **and then** keep women aged 65+, **and then** keep three columns, **and then** sort by BMI.*
+
+Shortcut: **Ctrl + Shift + M** (Windows) or **Cmd + Shift + M** (Mac).
+
+::: {.callout-tip}
+## `|>` or `%>%`?
+You'll see both online. `%>%` comes from the magrittr package and `|>` is built into R (4.1+). For everything we do, they behave the same.
+:::
+
+## `arrange()`: sort
+
+```{r}
+nhanes |>
+  arrange(desc(bp_sys)) |>      # highest first
+  select(id, age, sex, bp_sys)
+```
+
+## `mutate()`: create new variables
+
+Height is in centimetres. Let's add metres and recalculate BMI ourselves to check the provided value:
+
+$$
+\text{BMI} = \frac{\text{weight (kg)}}{\left(\text{height (cm)} / 100\right)^2}
+$$
+
+```{r}
+nhanes |>
+  mutate(
+    height_m = height_cm / 100,
+    bmi_calc = weight_kg / height_m^2
+  ) |>
+  select(id, weight_kg, height_cm, bmi, bmi_calc)
+```
+
+`mutate()` can also create TRUE/FALSE flags:
+
+```{r}
+nhanes |>
+  mutate(older_adult = age >= 65) |>
+  select(id, age, older_adult)
+```
+
+## `count()`: how many in each group?
+
+```{r}
+nhanes |> count(sex)
+nhanes |> count(sex, diabetes)
+```
+
+## Saving your work
+
+None of the steps above changed `nhanes`. To keep a result, **assign** it:
+
+```{r}
+nhanes_older <- nhanes |>
+  filter(age >= 65) |>
+  mutate(height_m = height_cm / 100)
+
+nrow(nhanes_older)
+```
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 1: Select and filter
+
+Create a data frame of participants who **currently smoke** (`smoke_now == "Yes"`), keeping only `id`, `age`, `sex` and `smoke_now`. How many are there?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+smokers <- nhanes |>
+  filter(smoke_now == "Yes") |>
+  select(id, age, sex, smoke_now)
+
+nrow(smokers)
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 2: Pipe it together
+
+Find the 5 participants with the **highest total cholesterol** among those **aged 40 to 59**. Show their `id`, `age`, `sex` and `tot_chol`. (Hint: `head(5)` or `slice_max()`.)
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes |>
+  filter(age >= 40, age <= 59) |>
+  arrange(desc(tot_chol)) |>
+  select(id, age, sex, tot_chol) |>
+  head(5)
+```
+
+or, equivalently:
+
+```{r}
+nhanes |>
+  filter(between(age, 40, 59)) |>
+  slice_max(tot_chol, n = 5) |>
+  select(id, age, sex, tot_chol)
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 3: Mutate
+
+Total cholesterol is in mmol/L, but US clinicians use mg/dL. Create a new column `tot_chol_mgdl` using the conversion below, then count how many participants have total cholesterol of **240 mg/dL or more** (the "high" threshold).
+
+$$
+\text{mg/dL} = \text{mmol/L} \times 38.67
+$$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes |>
+  mutate(tot_chol_mgdl = tot_chol * 38.67) |>
+  filter(tot_chol_mgdl >= 240) |>
+  nrow()
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 4: Count
+
+How many participants are in each combination of `race_eth` and `phys_active`?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes |> count(race_eth, phys_active)
+```
+:::
+:::
+
+::: {.callout-note icon=false}
+## 🔑 Key Points
+
+- `select()` picks columns, `filter()` picks rows, `arrange()` sorts, `mutate()` creates variables and `count()` tallies.
+- The pipe `|>` chains steps. Read it as "and then".
+- dplyr verbs never change the original data. Assign with `<-` to keep a result.
+:::

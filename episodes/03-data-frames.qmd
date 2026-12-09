@@ -1,0 +1,213 @@
+---
+title: "3. Importing & exploring data"
+subtitle: "Day 1 · 13:00 · 60 minutes (30 teaching, 30 exercises)"
+---
+
+::: {.callout-note icon=false}
+## 🧭 Overview
+
+**Questions**
+
+- How do I get a spreadsheet of data into R?
+- How do I get a quick picture of what's in a dataset?
+
+**Objectives**
+
+- Download and import a CSV file with `read_csv()`.
+- Inspect a data frame with `glimpse()`, `head()`, `summary()` and friends.
+- Access a single column with `$`.
+- Save data back out to a CSV.
+:::
+
+## Our data: NHANES
+
+The **National Health and Nutrition Examination Survey (NHANES)** is a CDC program that combines interviews with physical exams and lab tests. We'll use a teaching version from the 2009–2012 cycles: **adults aged 18 and over, one row per participant**.
+
+::: {.callout-caution}
+## A note on survey weights
+NHANES uses a complex sampling design. Proper national estimates require **survey weights** (for example with the `survey` package). Our teaching dataset doesn't include them, so treat the numbers we calculate as practice, not as official US estimates.
+:::
+
+| Column | Description |
+|---|---|
+| `id` | Participant ID |
+| `survey_cycle` | NHANES cycle (2009_10 or 2011_12) |
+| `sex` | female / male |
+| `age` | Age in years (80 = 80 or older) |
+| `race_eth` | Race/ethnicity |
+| `education` | Highest education level |
+| `marital` | Marital status |
+| `hh_income` | Annual household income band (USD) |
+| `poverty_ratio` | Ratio of family income to the poverty line |
+| `weight_kg`, `height_cm`, `bmi` | Body measurements |
+| `bp_sys`, `bp_dia` | Average systolic / diastolic blood pressure (mmHg) |
+| `tot_chol` | Total cholesterol (mmol/L) |
+| `diabetes` | Ever told they have diabetes (Yes/No) |
+| `health_gen` | Self-rated general health |
+| `depressed` | Days feeling down/depressed: None / Several / Most |
+| `sleep_hrs` | Usual hours of sleep per night |
+| `phys_active` | Does moderate or vigorous recreational activity (Yes/No) |
+| `smoke100` | Has smoked 100+ cigarettes in their life (Yes/No) |
+| `smoke_now` | Currently smokes (asked only if `smoke100` is Yes) |
+
+## Download the data
+
+Make sure you're working in your `r-workshop` project (the project name shows at the top right of RStudio). Then run this **once** to download the file into your `data/` folder:
+
+```{r}
+#| eval: false
+download.file(
+  url = "https://xpf100.github.io/rboot2026/data/nhanes_adults.csv",
+  destfile = "data/nhanes_adults.csv"
+)
+```
+
+If the download doesn't work, [click here to download it](../data/nhanes_adults.csv) and move the file into your project's `data/` folder.
+
+## Import with `read_csv()`
+
+The `readr` package (part of the tidyverse) reads CSV files quickly and makes sensible guesses about column types.
+
+```{r}
+library(tidyverse)
+
+nhanes <- read_csv("data/nhanes_adults.csv")
+```
+
+The message tells you how many rows and columns were read and which type was guessed for each column.
+
+::: {.callout-tip}
+## Paths are relative to your project
+Because we're in an RStudio Project, `"data/nhanes_adults.csv"` means "the `data` folder inside my project". No long `C:/Users/...` paths needed, and the code works on anyone's computer.
+:::
+
+## What is a data frame?
+
+`nhanes` is a **data frame** (the tidyverse version is called a *tibble*): a table where
+
+- each **column** is a vector (one variable, one type)
+- each **row** is one observation (here, one participant)
+
+## Exploring your data
+
+```{r}
+nhanes
+```
+
+Printing a tibble shows the first 10 rows and as many columns as fit. Here are other ways to look at it:
+
+```{r}
+dim(nhanes)      # rows, columns
+nrow(nhanes)
+ncol(nhanes)
+names(nhanes)    # column names
+```
+
+`glimpse()` shows every column, its type and the first few values. It's often the most useful first look:
+
+```{r}
+glimpse(nhanes)
+```
+
+`summary()` gives quick statistics for each column, including how many values are missing (`NA's`):
+
+```{r}
+summary(nhanes)
+```
+
+To browse the data like a spreadsheet, run `View(nhanes)` or click `nhanes` in the Environment pane. (You can look, but you can't edit, which protects your raw data.)
+
+## Pulling out a column with `$`
+
+`dataframe$column` gives you a single column as a vector, so everything from Lesson 2 applies:
+
+```{r}
+mean(nhanes$age)
+mean(nhanes$bmi, na.rm = TRUE)
+table(nhanes$sex)
+```
+
+`table()` counts each category, which is a quick way to see a categorical variable. Add `useNA = "ifany"` to see missing values too:
+
+```{r}
+table(nhanes$diabetes, useNA = "ifany")
+```
+
+## Saving data
+
+Later you'll often want to save a cleaned dataset. Use `write_csv()`, and **never overwrite your raw data**:
+
+```{r}
+#| eval: false
+write_csv(nhanes, "data/nhanes_copy.csv")
+```
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 1: First look
+
+1. How many participants and how many variables are in `nhanes`?
+2. Which columns are numeric and which are character?
+3. Which column has the most missing values? (Hint: `summary()`, or try `colSums(is.na(nhanes))`.)
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+dim(nhanes)
+glimpse(nhanes)
+sort(colSums(is.na(nhanes)), decreasing = TRUE)
+```
+
+`smoke_now` has the most missing values. That's expected, because it was only asked of people who had smoked 100+ cigarettes. Missing data often has a *reason*, so it's worth understanding before you analyse.
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 2: Quick descriptives
+
+Using `$`, find:
+
+1. The median systolic blood pressure.
+2. The age of the youngest and oldest participants.
+3. The number of participants in each `education` category.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+median(nhanes$bp_sys, na.rm = TRUE)
+range(nhanes$age)
+table(nhanes$education, useNA = "ifany")
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 3: Diabetes prevalence
+
+What proportion of participants report diabetes? (Hint: `nhanes$diabetes == "Yes"` gives TRUE/FALSE. What does `mean()` of that give you? Don't forget the missing values.)
+
+$$
+\text{Prevalence} = \frac{\text{number with the condition}}{\text{number in the population}}
+$$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+mean(nhanes$diabetes == "Yes", na.rm = TRUE)
+```
+
+Roughly one in ten adults in this sample report diabetes. In the next lessons we'll calculate this *by group* in a much cleaner way.
+:::
+:::
+
+::: {.callout-note icon=false}
+## 🔑 Key Points
+
+- Use `read_csv()` with a path relative to your project to import data.
+- A data frame is a table of columns (variables) and rows (observations).
+- `glimpse()`, `summary()`, `dim()` and `names()` give you a quick overview.
+- `df$column` extracts a column as a vector.
+- Keep raw data untouched, and write cleaned data to a new file.
+:::

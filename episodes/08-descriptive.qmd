@@ -1,0 +1,221 @@
+---
+title: "8. Descriptive statistics & \"Table 1\""
+subtitle: "Day 2 · 13:00 · 60 minutes (30 teaching, 30 exercises)"
+---
+
+::: {.callout-note icon=false}
+## 🧭 Overview
+
+**Questions**
+
+- How do I describe a study population?
+- How do I make a publication-ready "Table 1" without copying numbers by hand?
+
+**Objectives**
+
+- Calculate the mean, SD, median and IQR, overall and by group.
+- Calculate counts and percentages for categorical variables.
+- Build a formatted Table 1 with `gtsummary::tbl_summary()`.
+:::
+
+## Setup
+
+```{r}
+library(tidyverse)
+library(gtsummary)
+
+nhanes <- read_csv("data/nhanes_adults.csv") |>
+  mutate(
+    bmi_cat = case_when(
+      bmi < 18.5 ~ "Underweight",
+      bmi < 25   ~ "Normal",
+      bmi < 30   ~ "Overweight",
+      bmi >= 30  ~ "Obese"
+    ),
+    bmi_cat = factor(bmi_cat, levels = c("Underweight", "Normal", "Overweight", "Obese")),
+    health_gen = factor(health_gen, levels = c("Excellent", "Very good", "Good", "Fair", "Poor"))
+  )
+```
+
+## Continuous variables
+
+The usual summaries:
+
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+\qquad
+s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}
+\qquad
+\text{IQR} = Q_3 - Q_1
+$$
+
+Use the **mean and SD** for roughly symmetric data, and the **median and IQR** for skewed data.
+
+```{r}
+nhanes |>
+  summarize(
+    n = sum(!is.na(bmi)),
+    mean = mean(bmi, na.rm = TRUE),
+    sd = sd(bmi, na.rm = TRUE),
+    median = median(bmi, na.rm = TRUE),
+    q1 = quantile(bmi, 0.25, na.rm = TRUE),
+    q3 = quantile(bmi, 0.75, na.rm = TRUE),
+    iqr = IQR(bmi, na.rm = TRUE)
+  )
+```
+
+By group, exactly as in Lesson 5:
+
+```{r}
+nhanes |>
+  group_by(sex) |>
+  summarize(
+    mean_bmi = mean(bmi, na.rm = TRUE),
+    sd_bmi = sd(bmi, na.rm = TRUE)
+  )
+```
+
+## Categorical variables
+
+$$
+\% = \frac{n_{\text{category}}}{n_{\text{total}}} \times 100
+$$
+
+```{r}
+nhanes |>
+  count(bmi_cat) |>
+  mutate(pct = n / sum(n) * 100)
+```
+
+Percentages **within** each group (for example, BMI category within each sex):
+
+```{r}
+nhanes |>
+  drop_na(bmi_cat) |>
+  count(sex, bmi_cat) |>
+  group_by(sex) |>
+  mutate(pct = n / sum(n) * 100)
+```
+
+## Table 1 in one step with gtsummary
+
+Building Table 1 by hand and copying numbers into Word is slow and error-prone. `tbl_summary()` does it for you:
+
+```{r}
+nhanes |>
+  select(age, sex, race_eth, bmi, bmi_cat, bp_sys, phys_active) |>
+  tbl_summary()
+```
+
+By default it shows the **median (IQR)** for continuous variables and **n (%)** for categorical ones, and reports missing values as *Unknown*.
+
+### Stratified by an outcome, with tidy labels
+
+```{r}
+nhanes |>
+  select(diabetes, age, sex, race_eth, bmi, bp_sys, phys_active) |>
+  tbl_summary(
+    by = diabetes,
+    statistic = list(all_continuous() ~ "{mean} ({sd})"),
+    label = list(
+      age ~ "Age (years)",
+      sex ~ "Sex",
+      race_eth ~ "Race/ethnicity",
+      bmi ~ "BMI (kg/m²)",
+      bp_sys ~ "Systolic BP (mmHg)",
+      phys_active ~ "Physically active"
+    ),
+    missing = "no"
+  ) |>
+  add_overall() |>
+  add_p() |>
+  modify_spanning_header(c(stat_1, stat_2) ~ "**Diabetes**") |>
+  bold_labels()
+```
+
+Participants with missing `diabetes` are dropped from the stratified table (gtsummary prints a message telling you so). We'll unpack what those p-values mean in the next lesson.
+
+::: {.callout-tip}
+## Getting it into Word
+`as_gt()` and `gt::gtsave("table1.docx")`, or `as_flex_table()` with the flextable package, will export the table. Even better, put it in a Quarto report (Lesson 10) and it updates automatically when your data changes.
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 1: Skewed or symmetric?
+
+Calculate the mean and the median of `poverty_ratio`. Then make a quick histogram. Which summary would you report, and why?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes |>
+  summarize(
+    mean = mean(poverty_ratio, na.rm = TRUE),
+    median = median(poverty_ratio, na.rm = TRUE)
+  )
+
+ggplot(nhanes, aes(x = poverty_ratio)) +
+  geom_histogram(binwidth = 0.25, fill = "seagreen", colour = "white")
+```
+
+The distribution isn't symmetric (it's capped at 5 in NHANES, so a spike piles up there), which makes the median and IQR the safer summary.
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 2: Percentages within groups
+
+What percentage of each `race_eth` group rates their health as **Fair** or **Poor**?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes |>
+  drop_na(health_gen) |>
+  group_by(race_eth) |>
+  summarize(
+    n = n(),
+    pct_fair_poor = mean(health_gen %in% c("Fair", "Poor")) * 100
+  ) |>
+  arrange(desc(pct_fair_poor))
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 3: Your own Table 1
+
+Create a Table 1 stratified by **`smoke100`** (ever smoker) that includes age, sex, education, BMI, systolic BP and self-rated health. Show continuous variables as mean (SD), give the rows readable labels, and add p-values.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes |>
+  select(smoke100, age, sex, education, bmi, bp_sys, health_gen) |>
+  tbl_summary(
+    by = smoke100,
+    statistic = list(all_continuous() ~ "{mean} ({sd})"),
+    label = list(
+      age ~ "Age (years)", sex ~ "Sex", education ~ "Education",
+      bmi ~ "BMI (kg/m²)", bp_sys ~ "Systolic BP (mmHg)",
+      health_gen ~ "Self-rated health"
+    ),
+    missing = "no"
+  ) |>
+  add_p() |>
+  modify_spanning_header(all_stat_cols() ~ "**Smoked 100+ cigarettes**") |>
+  bold_labels()
+```
+:::
+:::
+
+::: {.callout-note icon=false}
+## 🔑 Key Points
+
+- Report the mean (SD) for symmetric data and the median (IQR) for skewed data.
+- `count()` + `mutate(pct = n / sum(n) * 100)` gives percentages. Add `group_by()` for within-group percentages.
+- `gtsummary::tbl_summary()` builds a reproducible, publication-ready Table 1.
+:::

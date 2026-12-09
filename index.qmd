@@ -1,0 +1,98 @@
+---
+title: "R for Public Health: Zero to Hero"
+subtitle: "A two-day, hands-on introduction to R for public health professionals"
+toc: true
+---
+
+::: {.hero}
+<p class="lead">No programming experience? Perfect. In two days you'll go from opening R for the first time to cleaning real health survey data, making publication-quality figures, fitting regression models, and producing a reproducible report.</p>
+:::
+
+## About this workshop
+
+This workshop follows the [Carpentries](https://carpentries.org) teaching model: **live coding**, short explanations, and lots of hands-on **challenges**. The instructor types code on screen and you type along. Nothing here is graded. The goal is to leave confident enough to keep learning on your own.
+
+**Who it's for:** epidemiologists, analysts, program staff, clinicians, students and anyone in public health who works with data (often in Excel, SAS, SPSS or Stata) and wants to start using R.
+
+**What you need:** a laptop on which you can install software, and the [setup](setup.qmd) completed *before* Day 1.
+
+**Data we use:** real, public-domain health data. That means adult participants from the CDC's National Health and Nutrition Examination Survey (NHANES), plus WHO tuberculosis surveillance data.
+
+### Workshop details
+
+| | |
+|---|---|
+| **Dates** | *TBD: edit `index.qmd`* |
+| **Time** | 9:00 – 17:00 both days |
+| **Location** | *TBD* |
+| **Instructors** | *TBD* |
+| **Helpers** | *TBD* |
+| **Contact** | *TBD* |
+
+## How we work together
+
+- **Sticky notes.** You'll get two colours. Put up <span class="sticky-note sticky-pink">pink</span> if you're stuck or need help, and <span class="sticky-note sticky-green">green</span> when you've finished a challenge. At breaks, write one thing that went well and one thing to improve.
+- **Mistakes are expected.** Error messages are a normal part of programming, not a sign you're doing it wrong. We'll practise reading them.
+- **Ask anything.** If you have a question, someone else in the room has it too.
+- **Code of conduct.** We're committed to a welcoming, harassment-free experience for everyone. Be kind, be patient and assume good intent. We follow the spirit of [The Carpentries Code of Conduct](https://docs.carpentries.org/policies/coc/).
+
+## Schedule
+
+Each **lesson** (or *episode*) includes teaching time and exercise time. Times are approximate, and we'll go at the pace of the room.
+
+### Day 1: From zero to data wrangler
+
+```{=html}
+<table class="table schedule">
+<thead><tr><th>Time</th><th>Session</th><th>You'll be able to…</th></tr></thead>
+<tbody>
+<tr><td>09:00</td><td>Welcome & setup check</td><td>Get every laptop working</td></tr>
+<tr><td>09:30</td><td><a href="episodes/01-intro-rstudio.html">1. Meet R and RStudio</a></td><td>Navigate RStudio, run code, create a project</td></tr>
+<tr class="break"><td>10:30</td><td>☕ Morning break</td><td></td></tr>
+<tr><td>10:45</td><td><a href="episodes/02-r-basics.html">2. R building blocks</a></td><td>Use objects, functions, vectors and missing values</td></tr>
+<tr class="break"><td>12:00</td><td>🥪 Lunch</td><td></td></tr>
+<tr><td>13:00</td><td><a href="episodes/03-data-frames.html">3. Importing & exploring data</a></td><td>Read a CSV and inspect a data frame</td></tr>
+<tr><td>14:00</td><td><a href="episodes/04-dplyr.html">4. Wrangling data with dplyr</a></td><td>Select, filter, sort and create variables</td></tr>
+<tr class="break"><td>15:15</td><td>☕ Afternoon break</td><td></td></tr>
+<tr><td>15:30</td><td><a href="episodes/05-summarize-recode.html">5. Summaries, recoding & missing data</a></td><td>Calculate prevalence by group and build categories</td></tr>
+<tr><td>16:45</td><td>Wrap-up & feedback</td><td>Reflect on Day 1</td></tr>
+</tbody>
+</table>
+```
+
+### Day 2: From wrangler to hero
+
+```{=html}
+<table class="table schedule">
+<thead><tr><th>Time</th><th>Session</th><th>You'll be able to…</th></tr></thead>
+<tbody>
+<tr><td>09:00</td><td>Day 1 recap & questions</td><td>Warm up</td></tr>
+<tr><td>09:15</td><td><a href="episodes/06-ggplot2.html">6. Visualizing data with ggplot2</a></td><td>Build histograms, boxplots, scatterplots and bar charts</td></tr>
+<tr class="break"><td>10:45</td><td>☕ Morning break</td><td></td></tr>
+<tr><td>11:00</td><td><a href="episodes/07-tidy-join.html">7. Reshaping & joining data</a></td><td>Pivot surveillance data and calculate rates per 100,000</td></tr>
+<tr class="break"><td>12:00</td><td>🥪 Lunch</td><td></td></tr>
+<tr><td>13:00</td><td><a href="episodes/08-descriptive.html">8. Descriptive statistics & "Table 1"</a></td><td>Summarize a study population</td></tr>
+<tr><td>14:00</td><td><a href="episodes/09-inference.html">9. Statistical tests & regression</a></td><td>Run t-tests, chi-square, linear and logistic regression</td></tr>
+<tr class="break"><td>15:15</td><td>☕ Afternoon break</td><td></td></tr>
+<tr><td>15:30</td><td><a href="episodes/10-quarto-reports.html">10. Reproducible reports with Quarto</a></td><td>Turn your analysis into a shareable report</td></tr>
+<tr><td>16:30</td><td>Capstone, next steps & farewell</td><td>Plan where to go from here</td></tr>
+</tbody>
+</table>
+```
+
+## Learning objectives
+
+By the end of the workshop you will be able to:
+
+1. Write and run R code in RStudio inside a well-organized project.
+2. Import a CSV file and explore its structure.
+3. Clean, filter, recode and summarize data with the **tidyverse**.
+4. Calculate common epidemiologic measures (prevalence, rates per 100,000) by group.
+5. Create clear, customized figures with **ggplot2**.
+6. Produce a descriptive "Table 1" and run basic statistical tests and regression models.
+7. Combine code, results and narrative into a reproducible **Quarto** report.
+
+::: {.callout-note}
+## Before Day 1
+Please complete the [Setup instructions](setup.qmd). Installing software takes longer than you'd think, and doing it ahead of time means we can start coding right away.
+:::

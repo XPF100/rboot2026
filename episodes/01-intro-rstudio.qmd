@@ -1,0 +1,202 @@
+---
+title: "1. Meet R and RStudio"
+subtitle: "Day 1 · 09:30 · 60 minutes (35 teaching, 25 exercises)"
+---
+
+::: {.callout-note icon=false}
+## 🧭 Overview
+
+**Questions**
+
+- What are R and RStudio, and why are they used in public health?
+- How do I run code and keep my work organized?
+
+**Objectives**
+
+- Describe the purpose of each RStudio pane.
+- Run code in the Console and from a script.
+- Create an RStudio Project with a tidy folder structure.
+- Install and load an R package.
+:::
+
+## Why R?
+
+R is a free, open-source language built for data analysis and statistics. In public health it's used for surveillance reports, outbreak analysis, survey analysis, mapping, dashboards and more. Health departments, the CDC and the WHO all use it.
+
+Compared with point-and-click tools, code gives you:
+
+- **Reproducibility:** rerun next quarter's report with new data in seconds.
+- **Transparency:** anyone (including future you) can see exactly what was done.
+- **A huge community:** thousands of free packages, including many built for epidemiology.
+
+**R** is the engine. **RStudio** is the dashboard: a program that makes R much easier to use.
+
+## A tour of RStudio
+
+Open RStudio. You'll see four panes:
+
+| Pane | What it's for |
+|---|---|
+| **Source** (top left) | Writing and saving scripts: your permanent record of code |
+| **Console** (bottom left) | Where R runs code. The `>` prompt means "ready" |
+| **Environment / History** (top right) | Objects you've created |
+| **Files / Plots / Packages / Help** (bottom right) | Browse files, view plots, read help pages |
+
+::: {.callout-tip}
+## If you only see three panes
+Open a new script: **File → New File → R Script**. That's the Source pane.
+:::
+
+## R as a (very powerful) calculator
+
+Type these into the **Console** and press **Enter** after each:
+
+```{r}
+2 + 2
+10 / 3
+5^2
+sqrt(144)
+```
+
+Let's do something public-health flavoured. **Body mass index** is weight divided by height squared:
+
+$$
+\text{BMI} = \frac{\text{weight (kg)}}{\text{height (m)}^2}
+$$
+
+For someone who weighs 82 kg and is 1.75 m tall:
+
+```{r}
+82 / 1.75^2
+```
+
+R follows the usual order of operations (powers, then multiplication/division, then addition/subtraction). Use parentheses when in doubt.
+
+## Projects: keeping your work organized
+
+Before writing more code, let's create a home for it. An **RStudio Project** keeps your scripts, data and outputs together, and tells R where to look for files.
+
+1. **File → New Project… → New Directory → New Project**
+2. Name it `r-workshop` and choose a location you'll remember (such as Documents).
+3. Click **Create Project**.
+
+Now create these folders using the **New Folder** button in the Files pane:
+
+```
+r-workshop/
+├── data/        ← raw data (never edit by hand!)
+├── scripts/     ← your R scripts
+└── figures/     ← saved plots
+```
+
+## Scripts: write code you can rerun
+
+Typing in the Console is fine for quick tests, but it disappears. **Scripts** are saved files of code.
+
+1. **File → New File → R Script**
+2. Save it as `scripts/day1.R`
+
+Type this into your script:
+
+```{r}
+# My first script
+# Lines starting with # are comments: R ignores them.
+
+82 / 1.75^2   # BMI for 82 kg, 1.75 m
+```
+
+To run a line, put your cursor on it and press **Ctrl + Enter** (Windows/Linux) or **Cmd + Return** (Mac). The code is sent to the Console.
+
+::: {.callout-tip}
+## Comment generously
+Comments explain *why* you did something. Your colleagues, and you in six months, will thank you.
+:::
+
+## Getting help
+
+Every function has a help page. Try:
+
+```{r}
+#| eval: false
+?sqrt
+help(round)
+```
+
+Help pages can be dense. Scroll to the **Examples** section at the bottom first. Searching the web for an error message, or asking a colleague, are also completely legitimate ways to get unstuck.
+
+## Packages: extending R
+
+R comes with many built-in functions, and **packages** add thousands more. Think of it this way:
+
+- `install.packages("name")` is **buying a book**. You do it **once** per computer.
+- `library(name)` is **taking the book off the shelf**. You do it **every session** you need it.
+
+You installed packages during setup. Load the tidyverse now:
+
+```{r}
+library(tidyverse)
+```
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 1: Calculate BMI
+
+A patient weighs 68 kg and is 162 cm tall. Write a line in your script that calculates their BMI. (Hint: convert centimetres to metres first.)
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$$
+\text{BMI} = \frac{68}{1.62^2}
+$$
+
+```{r}
+68 / (162 / 100)^2
+```
+
+About 25.9.
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 2: Read an error message
+
+Run each of these. What does each error message tell you?
+
+```r
+sqrt(16
+Sqrt(16)
+library(tidyvers)
+```
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+- `sqrt(16` is missing a closing parenthesis. The Console shows `+`, meaning R is waiting for you to finish. Press **Esc** to cancel.
+- `Sqrt(16)` gives `could not find function "Sqrt"`. R is **case-sensitive**, so `sqrt` and `Sqrt` are different.
+- `library(tidyvers)` gives `there is no package called 'tidyvers'`. It's a typo, or a package that isn't installed.
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 3: Explore the Help pane
+
+Look up the help page for `round()`. How would you round 3.14159 to two decimal places?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+round(3.14159, digits = 2)
+```
+:::
+:::
+
+::: {.callout-note icon=false}
+## 🔑 Key Points
+
+- R is the language. RStudio is the program that makes it easier to use.
+- Write code in **scripts** so your work is saved and reproducible.
+- Use an **RStudio Project** for each analysis, with `data/`, `scripts/` and `figures/` folders.
+- Install a package once with `install.packages()`, then load it every session with `library()`.
+- R is case-sensitive, and error messages are clues, not failures.
+:::

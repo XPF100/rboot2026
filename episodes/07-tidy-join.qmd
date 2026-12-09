@@ -1,0 +1,224 @@
+---
+title: "7. Reshaping & joining data"
+subtitle: "Day 2 · 11:00 · 60 minutes (30 teaching, 30 exercises)"
+---
+
+::: {.callout-note icon=false}
+## 🧭 Overview
+
+**Questions**
+
+- What is "tidy" data, and why does it matter?
+- How do I reshape surveillance data between wide and long formats?
+- How do I combine two datasets, such as case counts and population?
+
+**Objectives**
+
+- Recognize tidy and untidy data.
+- Reshape data with `pivot_longer()` and `pivot_wider()`.
+- Combine data frames with `left_join()`.
+- Calculate incidence rates per 100,000 population.
+:::
+
+## Setup
+
+```{r}
+library(tidyverse)
+```
+
+Today we'll use real **WHO tuberculosis surveillance data** that comes with the `tidyr` package: `who2` (TB case notifications) and `population` (country populations).
+
+## Tidy data
+
+Data is **tidy** when:
+
+1. Each **variable** is a column.
+2. Each **observation** is a row.
+3. Each **value** is a cell.
+
+Data often arrives untidy, because it was laid out for humans to read and not for computers to analyse. Look at `who2`:
+
+```{r}
+who2
+```
+
+Columns like `sp_m_014` actually hold **three variables** in the name: diagnosis method (`sp` = smear positive), sex (`m`) and age group (`014` = 0–14 years). That's a **wide** format, and it's hard to analyse.
+
+## `pivot_longer()`: wide → long
+
+```{r}
+tb_long <- who2 |>
+  pivot_longer(
+    cols = !c(country, year),             # pivot every column except these
+    names_to = c("diagnosis", "sex", "age"),
+    names_sep = "_",                      # split the names at underscores
+    values_to = "cases",
+    values_drop_na = TRUE                 # drop combinations never reported
+  )
+
+tb_long
+```
+
+Now each row is one country, year, diagnosis, sex and age group, with a count of cases. Everything from yesterday works on it:
+
+```{r}
+tb_long |>
+  group_by(sex) |>
+  summarize(total_cases = sum(cases))
+```
+
+## `pivot_wider()`: long → wide
+
+Wide format is often better for **presenting** a table. Let's show cases by sex in separate columns for South Africa in recent years:
+
+```{r}
+tb_long |>
+  filter(country == "South Africa", year >= 2009) |>
+  group_by(year, sex) |>
+  summarize(cases = sum(cases), .groups = "drop") |>
+  pivot_wider(names_from = sex, values_from = cases)
+```
+
+## Joining datasets
+
+Counts alone can mislead. India has more cases than Cambodia partly because it has far more people. We need **rates**, and the population figures live in a different table:
+
+```{r}
+population
+```
+
+First, total the cases for each country and year:
+
+```{r}
+tb_country_year <- tb_long |>
+  group_by(country, year) |>
+  summarize(cases = sum(cases), .groups = "drop")
+```
+
+Then **join** on the columns the two tables share (`country` and `year`):
+
+```{r}
+tb_rates <- tb_country_year |>
+  left_join(population, by = c("country", "year"))
+
+tb_rates
+```
+
+`left_join()` keeps **every row of the left table** and adds the matching columns from the right. Where there's no match (for example years before 1995, which aren't in `population`), you get `NA`.
+
+| Join | Keeps |
+|---|---|
+| `left_join(x, y)` | All rows of `x` |
+| `inner_join(x, y)` | Only rows found in both |
+| `full_join(x, y)` | All rows of both |
+| `anti_join(x, y)` | Rows of `x` with **no** match in `y` (great for checking problems!) |
+
+## Calculating rates per 100,000
+
+$$
+\text{Rate per 100{,}000} = \frac{\text{number of cases}}{\text{population}} \times 100{,}000
+$$
+
+```{r}
+tb_rates <- tb_rates |>
+  drop_na(population) |>
+  mutate(rate_100k = cases / population * 100000)
+
+tb_rates |>
+  filter(year == 2013) |>
+  arrange(desc(rate_100k)) |>
+  head(10)
+```
+
+::: {.callout-caution}
+## Surveillance data caveat
+These are **notified** cases, so they depend on how well each country's reporting system works, and reporting practices changed over time. Large jumps between years often reflect changes in reporting rather than in disease.
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 1: Tidy or not?
+
+Look at the built-in `table2` and `table4a` (type each name into the Console). Which tidy-data rule does each one break?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+table2
+table4a
+```
+
+- `table2`: the `type` column holds two variables (cases and population), so one observation is spread across two rows.
+- `table4a`: the years are column names, but year is a variable, and the values are spread across columns. `pivot_longer()` fixes it:
+
+```{r}
+table4a |>
+  pivot_longer(cols = c(`1999`, `2000`), names_to = "year", values_to = "cases")
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 2: Cases by age group
+
+Using `tb_long`, calculate total TB cases by `age` group for **2013**. Which age group has the most notified cases?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+tb_long |>
+  filter(year == 2013) |>
+  group_by(age) |>
+  summarize(cases = sum(cases)) |>
+  arrange(desc(cases))
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 3: Plot rates over time
+
+Plot the TB rate per 100,000 over time for **Brazil, India and South Africa**, with one coloured line per country.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+tb_rates |>
+  filter(country %in% c("Brazil", "India", "South Africa")) |>
+  ggplot(aes(x = year, y = rate_100k, colour = country)) +
+  geom_line(linewidth = 1) +
+  labs(x = "Year", y = "Notified TB cases per 100,000", colour = NULL,
+       title = "Notified tuberculosis rates") +
+  theme_minimal()
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 4 (stretch): Checking a join
+
+Use `anti_join()` to find any country names in `tb_country_year` that **don't** appear in `population`. Why would this matter?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+tb_country_year |>
+  distinct(country) |>
+  anti_join(population |> distinct(country), by = "country")
+```
+
+Any country listed here would silently get `NA` population, and drop out of your rate table. In real work, mismatches are usually spelling or naming differences ("Viet Nam" vs "Vietnam"), so always check your joins.
+:::
+:::
+
+::: {.callout-note icon=false}
+## 🔑 Key Points
+
+- Tidy data has one variable per column, one observation per row and one value per cell.
+- `pivot_longer()` makes data longer (for analysis), and `pivot_wider()` makes it wider (for presenting).
+- `left_join()` combines tables on shared key columns. Use `anti_join()` to check for mismatches.
+- Rate per 100,000 = cases ÷ population × 100,000.
+:::

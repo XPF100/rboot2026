@@ -1,0 +1,293 @@
+---
+title: "5. Summaries, recoding & missing data"
+subtitle: "Day 1 · 15:30 · 75 minutes (40 teaching, 35 exercises)"
+---
+
+::: {.callout-note icon=false}
+## 🧭 Overview
+
+**Questions**
+
+- How do I calculate statistics such as prevalence for each group?
+- How do I turn a continuous measure into categories?
+- How do I control the order of categories?
+- How should I handle missing data?
+
+**Objectives**
+
+- Use `group_by()` with `summarize()` to calculate group statistics.
+- Recode variables with `case_when()` and `if_else()`.
+- Set category order with `factor()`.
+- Count and handle missing values with `is.na()` and `drop_na()`.
+:::
+
+## Setup
+
+```{r}
+library(tidyverse)
+nhanes <- read_csv("data/nhanes_adults.csv")
+```
+
+## `summarize()`: collapse to a summary
+
+`summarize()` turns many rows into one row of summary statistics:
+
+```{r}
+nhanes |>
+  summarize(
+    n = n(),
+    mean_age = mean(age),
+    mean_bmi = mean(bmi, na.rm = TRUE),
+    median_sbp = median(bp_sys, na.rm = TRUE)
+  )
+```
+
+`n()` counts the rows.
+
+## `group_by()` + `summarize()`: the power combo
+
+Add `group_by()` first and you get one summary row **per group**:
+
+```{r}
+nhanes |>
+  group_by(sex) |>
+  summarize(
+    n = n(),
+    mean_bmi = mean(bmi, na.rm = TRUE),
+    mean_sbp = mean(bp_sys, na.rm = TRUE)
+  )
+```
+
+This is the core of most public health tables.
+
+### Calculating prevalence by group
+
+$$
+\text{Prevalence}\ (\%) = \frac{\text{number with the condition}}{\text{number assessed}} \times 100
+$$
+
+Since `diabetes == "Yes"` is TRUE/FALSE, `sum()` counts the cases and `mean()` gives the proportion:
+
+```{r}
+nhanes |>
+  filter(!is.na(diabetes)) |>
+  group_by(race_eth) |>
+  summarize(
+    n = n(),
+    cases = sum(diabetes == "Yes"),
+    prevalence_pct = mean(diabetes == "Yes") * 100
+  ) |>
+  arrange(desc(prevalence_pct))
+```
+
+::: {.callout-tip}
+## `!` means "not"
+`!is.na(diabetes)` keeps rows where diabetes is **not** missing, so the denominator is everyone who answered.
+:::
+
+You can group by more than one variable:
+
+```{r}
+nhanes |>
+  filter(!is.na(diabetes)) |>
+  group_by(sex, survey_cycle) |>
+  summarize(
+    n = n(),
+    prevalence_pct = mean(diabetes == "Yes") * 100,
+    .groups = "drop"
+  )
+```
+
+`.groups = "drop"` removes the grouping afterwards, which is a good habit.
+
+## Recoding with `case_when()`
+
+Let's create WHO adult BMI categories:
+
+| BMI (kg/m²) | Category |
+|---|---|
+| < 18.5 | Underweight |
+| 18.5 to < 25 | Normal |
+| 25 to < 30 | Overweight |
+| ≥ 30 | Obese |
+
+`case_when()` checks conditions **in order** and uses the first one that's TRUE:
+
+```{r}
+nhanes <- nhanes |>
+  mutate(
+    bmi_cat = case_when(
+      bmi < 18.5 ~ "Underweight",
+      bmi < 25   ~ "Normal",
+      bmi < 30   ~ "Overweight",
+      bmi >= 30  ~ "Obese"
+    )
+  )
+
+nhanes |> count(bmi_cat)
+```
+
+Rows where `bmi` is `NA` match no condition, so they stay `NA`. That's exactly what we want.
+
+For a simple two-way split, `if_else()` is shorter:
+
+```{r}
+nhanes <- nhanes |>
+  mutate(age_group = if_else(age >= 65, "65+", "18-64"))
+
+nhanes |> count(age_group)
+```
+
+## Ordering categories with factors
+
+Notice that `count(bmi_cat)` listed the categories **alphabetically**. For ordered categories, convert to a **factor** with the levels in the order you want:
+
+```{r}
+nhanes <- nhanes |>
+  mutate(
+    bmi_cat = factor(bmi_cat, levels = c("Underweight", "Normal", "Overweight", "Obese"))
+  )
+
+nhanes |> count(bmi_cat)
+```
+
+Factor order controls the order in tables and plots, and which group is the **reference** in regression models (Lesson 9).
+
+## Handling missing data
+
+First, **find out** how much is missing:
+
+```{r}
+nhanes |>
+  summarize(
+    missing_bmi = sum(is.na(bmi)),
+    missing_sbp = sum(is.na(bp_sys)),
+    pct_missing_sbp = mean(is.na(bp_sys)) * 100
+  )
+```
+
+Then decide how to handle it. Common options:
+
+```{r}
+# Drop rows missing a *specific* variable
+nhanes |> drop_na(bp_sys) |> nrow()
+
+# Drop rows missing *any* of several variables
+nhanes |> drop_na(bp_sys, bmi, diabetes) |> nrow()
+```
+
+::: {.callout-caution}
+## Think before you drop
+`drop_na()` with no columns listed removes any row with *any* missing value. In this dataset that would remove everyone who never smoked (because `smoke_now` is blank for them). Always name the columns you need for the analysis at hand, and report how many observations you excluded.
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 1: Group summaries
+
+For each `education` level, calculate the number of participants, the mean BMI and the mean hours of sleep. Remove missing education values first.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes |>
+  filter(!is.na(education)) |>
+  group_by(education) |>
+  summarize(
+    n = n(),
+    mean_bmi = mean(bmi, na.rm = TRUE),
+    mean_sleep = mean(sleep_hrs, na.rm = TRUE)
+  )
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 2: Hypertension prevalence
+
+Using the 2017 ACC/AHA threshold, create a variable `htn` that is `"Yes"` if systolic BP ≥ 130 **or** diastolic BP ≥ 80, and `"No"` otherwise. (Hint: `|` means *or*.) Then calculate the prevalence of high blood pressure by `age_group`.
+
+$$
+\text{Prevalence}\ (\%) = \frac{\text{n with } htn = \text{Yes}}{\text{n with BP measured}} \times 100
+$$
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes <- nhanes |>
+  mutate(htn = case_when(
+    bp_sys >= 130 | bp_dia >= 80 ~ "Yes",
+    bp_sys < 130 & bp_dia < 80   ~ "No"
+  ))
+
+nhanes |>
+  filter(!is.na(htn)) |>
+  group_by(age_group) |>
+  summarize(
+    n = n(),
+    prevalence_pct = mean(htn == "Yes") * 100
+  )
+```
+
+Why not use `TRUE ~ "No"` as the last line? Because it would label people with **missing** BP as "No". Being explicit keeps missing as missing.
+
+This is based on a single exam visit, so it isn't a clinical diagnosis.
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 3: Order a factor
+
+Self-rated health (`health_gen`) has natural order: Excellent, Very good, Good, Fair, Poor. Convert it to a factor with that order, then count each level.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes <- nhanes |>
+  mutate(health_gen = factor(health_gen,
+    levels = c("Excellent", "Very good", "Good", "Fair", "Poor")))
+
+nhanes |> count(health_gen)
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 4 (stretch): Diabetes by BMI category
+
+Calculate the prevalence of diabetes in each `bmi_cat`. What pattern do you see?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes |>
+  filter(!is.na(diabetes), !is.na(bmi_cat)) |>
+  group_by(bmi_cat) |>
+  summarize(
+    n = n(),
+    prevalence_pct = mean(diabetes == "Yes") * 100
+  )
+```
+
+Prevalence generally climbs as BMI category increases. We'll visualize this tomorrow morning.
+:::
+:::
+
+::: {.callout-note icon=false}
+## 🔑 Key Points
+
+- `group_by()` + `summarize()` calculates statistics for each group.
+- `mean(condition)` gives a proportion. Multiply by 100 for a percentage.
+- `case_when()` recodes using ordered conditions, and `if_else()` handles two-way splits.
+- Use `factor(..., levels = )` to control category order.
+- Quantify missingness first, then drop only what you need to, and report it.
+:::
+
+## End of Day 1 🎉
+
+You went from zero to calculating prevalence by subgroup. Before you leave, write on your sticky notes **one thing that worked** and **one thing to improve**.
+
+**Optional homework:** save your scripts and reread one you wrote today. Can you follow your own comments?

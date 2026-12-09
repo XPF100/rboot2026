@@ -1,0 +1,52 @@
+---
+title: "Setup"
+subtitle: "Please complete before Day 1 (about 20–30 minutes)"
+---
+
+You'll need **R** (the language), **RStudio** (the program you'll type in) and a handful of **R packages**. All are free.
+
+::: {.callout-caution}
+## Work laptop?
+Many organizations block software installs. If you can't install, ask your IT team in advance, or use the free cloud option [Posit Cloud](https://posit.cloud). It runs RStudio in your web browser. If you use Posit Cloud you can skip steps 1 and 2.
+:::
+
+## 1. Install R
+
+Download and install the latest version of R for your operating system from **<https://cran.r-project.org>**.
+
+- **Windows:** "Download R for Windows" → "base" → "Download R-4.x.x for Windows". Run the installer and accept the defaults.
+- **macOS:** "Download R for macOS". Pick the installer for **Apple silicon (M1/M2/M3/M4)** or **Intel**, depending on your Mac (Apple menu → *About This Mac*).
+- **Linux:** follow the instructions for your distribution on the CRAN page.
+
+## 2. Install RStudio Desktop
+
+Download the free RStudio Desktop from **<https://posit.co/download/rstudio-desktop/>** and install it with the default options. RStudio already includes **Quarto**, which we'll use on Day 2.
+
+## 3. Install the workshop packages
+
+Open **RStudio** (not R). Copy the code below into the **Console** (the pane with the `>` prompt), press **Enter** and wait. It can take 5–10 minutes. If you're asked *"Do you want to install from sources?"*, type `no`.
+
+```r
+install.packages(c("tidyverse", "broom", "gtsummary", "NHANES"))
+```
+
+## 4. Check that everything works
+
+Run this in the Console:
+
+```r
+library(tidyverse)
+library(gtsummary)
+cat("You're ready for the workshop!\n")
+```
+
+If you see `You're ready for the workshop!`, you're done. Messages about "Attaching core tidyverse packages" and "Conflicts" are normal.
+
+::: {.callout-tip}
+## Stuck?
+Take a screenshot of the error and email the instructors before the workshop, or arrive 30 minutes early on Day 1 and a helper will sort it out with you.
+:::
+
+## 5. (Optional) Download the data now
+
+We'll download the data together in [Lesson 3](episodes/03-data-frames.qmd), but you can grab it now: [**nhanes_adults.csv**](data/nhanes_adults.csv) (right-click → *Save link as…*).

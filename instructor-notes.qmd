@@ -1,0 +1,55 @@
+---
+title: "Instructor notes"
+subtitle: "Tips for teaching this workshop"
+---
+
+## Teaching approach
+
+This workshop follows the [Carpentries instructor model](https://carpentries.github.io/instructor-training/):
+
+- **Live code, don't show slides.** Type everything, narrate as you go, and make (and fix) mistakes in front of learners. It shows that errors are normal.
+- **Go slower than feels natural.** Use a large font (View → Zoom In, 2–3×), and leave code on screen long enough for people to copy it.
+- **Use sticky notes** (pink = stuck, green = done) to check the room's pace without asking "any questions?"
+- **Use helpers.** Aim for 1 helper per 8–10 learners. Helpers circulate during challenges and fix setup issues during the first session.
+- **Challenges are the heart of each lesson.** Don't cut them when you run short. Cut teaching examples instead.
+- **No grades.** Frame challenges as practice. Pair programming during challenges works well with professionals.
+
+## Before the workshop
+
+- [ ] Email learners the [Setup page](setup.qmd) **one week** ahead, with a reminder 2 days before.
+- [ ] Fill in the dates, location and people in `index.qmd`.
+- [ ] Confirm the site has published and the data download link in Lesson 3 works.
+- [ ] Run every lesson on a fresh install yourself.
+- [ ] Prepare a pre-workshop survey (prior experience, software used, goals) and a post-workshop survey.
+- [ ] Sticky notes in two colours, name tags, and a power strip per table.
+- [ ] Have a [Posit Cloud](https://posit.cloud) project ready as a fallback for anyone whose laptop won't cooperate.
+
+## Lesson-by-lesson notes
+
+**1. Meet R and RStudio.** Expect 10–20% of laptops to have issues. Helpers should triage while you teach the RStudio tour. Make sure *everyone* has created the project, because Lesson 3 depends on it. Turn off workspace saving: Tools → Global Options → General → "Save workspace" = **Never**.
+
+**2. R building blocks.** Keep this brisk. Coercion (Challenge 2) is the "aha" moment for anyone who's had a spreadsheet column import as text.
+
+**3. Importing & exploring data.** The most common failure is a **file path error**, usually because the learner isn't in their project or the file landed in Downloads. Show `getwd()` and the Files pane. If the download fails behind a firewall, use the direct link or a USB stick.
+
+**4. dplyr.** Draw the "and then" pipe idea on the whiteboard. Learners coming from SAS often find dplyr verbs map neatly onto DATA step and PROC SQL ideas, so make that connection explicitly.
+
+**5. Summaries & recoding.** The `case_when()` ordering and the `TRUE ~` trap (Challenge 2) are worth stopping on. Many public health errors come from misclassifying missing values.
+
+**6. ggplot2.** Build each plot up one layer at a time, running it after every `+`. This is usually the most fun lesson, so give Challenge 5 (free plot) time if you can.
+
+**7. Reshaping & joining.** The most conceptually demanding lesson. Sketch the wide → long transformation on paper before coding. If time is short, skip Challenge 1.
+
+**8. Table 1.** Learners love `gtsummary`, and this is where many see the payoff. Mention that `add_p()` chooses tests automatically, and that they should check which ones it used (see the table footnote).
+
+**9. Inference.** Stress that this teaches the *R mechanics*. Reinforce that real NHANES analyses need survey weights (`survey` package). Reference levels (`fct_relevel`) trip people up, so show how the output changes when you switch them.
+
+**10. Quarto.** The capstone is open-ended. Fast learners can add a map, a second outcome or a Word export. Slower learners can just get the template to render with their name on it. Both are wins.
+
+## If you're running behind
+
+Priority order for cuts: Lesson 7 Challenge 4 → Lesson 8 Challenge 2 → the facets section of Lesson 6 → the `pivot_wider()` section of Lesson 7. Protect Lessons 4, 5, 6 and 10.
+
+## Editing this site
+
+All content is in `.qmd` files. Push to `main` and GitHub Actions rebuilds the site in a few minutes (check the **Actions** tab if something doesn't appear). See `README.md` for setup details.

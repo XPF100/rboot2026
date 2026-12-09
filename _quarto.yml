@@ -1,0 +1,87 @@
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+  render:
+    - "*.qmd"
+    - "episodes/*.qmd"
+    - LICENSE.md
+  pre-render: data-raw/make_data.R
+  resources:
+    - data/*.csv
+
+website:
+  title: "R for Public Health: Zero to Hero"
+  description: "A two-day, hands-on R workshop for public health professionals."
+  page-navigation: true
+  reader-mode: true
+  search: true
+  navbar:
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Setup"
+        href: setup.qmd
+      - text: "Day 1"
+        menu:
+          - episodes/01-intro-rstudio.qmd
+          - episodes/02-r-basics.qmd
+          - episodes/03-data-frames.qmd
+          - episodes/04-dplyr.qmd
+          - episodes/05-summarize-recode.qmd
+      - text: "Day 2"
+        menu:
+          - episodes/06-ggplot2.qmd
+          - episodes/07-tidy-join.qmd
+          - episodes/08-descriptive.qmd
+          - episodes/09-inference.qmd
+          - episodes/10-quarto-reports.qmd
+      - text: "Reference"
+        href: reference.qmd
+    right:
+      - text: "Instructor notes"
+        href: instructor-notes.qmd
+  sidebar:
+    style: docked
+    contents:
+      - index.qmd
+      - setup.qmd
+      - section: "Day 1: From zero to data wrangler"
+        contents:
+          - episodes/01-intro-rstudio.qmd
+          - episodes/02-r-basics.qmd
+          - episodes/03-data-frames.qmd
+          - episodes/04-dplyr.qmd
+          - episodes/05-summarize-recode.qmd
+      - section: "Day 2: From wrangler to hero"
+        contents:
+          - episodes/06-ggplot2.qmd
+          - episodes/07-tidy-join.qmd
+          - episodes/08-descriptive.qmd
+          - episodes/09-inference.qmd
+          - episodes/10-quarto-reports.qmd
+      - reference.qmd
+      - instructor-notes.qmd
+  page-footer:
+    left: "Lesson content licensed [CC BY 4.0](LICENSE.md). Inspired by The Carpentries teaching model."
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-link: true
+    code-overflow: wrap
+    highlight-style: github
+    df-print: tibble
+    fig-width: 7
+    fig-height: 4.5
+
+execute:
+  message: false
+  warning: true

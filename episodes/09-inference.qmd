@@ -1,0 +1,231 @@
+---
+title: "9. Statistical tests & regression"
+subtitle: "Day 2 · 14:00 · 75 minutes (40 teaching, 35 exercises)"
+---
+
+::: {.callout-note icon=false}
+## 🧭 Overview
+
+**Questions**
+
+- How do I compare groups statistically in R?
+- How do I fit and interpret linear and logistic regression models?
+
+**Objectives**
+
+- Run a two-sample t-test and a chi-square test.
+- Fit a linear regression with `lm()` and a logistic regression with `glm()`.
+- Turn model output into tidy tables with `broom` and `gtsummary`.
+- Interpret coefficients and odds ratios in plain language.
+:::
+
+::: {.callout-caution}
+## This isn't a statistics course
+We focus on **how to run** common analyses in R and read the output. Choosing the right model for your study question, checking assumptions, and accounting for complex survey designs (which NHANES requires for real estimates) deserve their own training.
+:::
+
+## Setup
+
+```{r}
+library(tidyverse)
+library(broom)
+library(gtsummary)
+
+nhanes <- read_csv("data/nhanes_adults.csv") |>
+  mutate(
+    diabetes = factor(diabetes, levels = c("No", "Yes")),
+    phys_active = factor(phys_active, levels = c("No", "Yes")),
+    race_eth = fct_relevel(race_eth, "White")   # make White the reference group
+  )
+```
+
+R's formula syntax appears in every test and model below: `outcome ~ predictor1 + predictor2`.
+
+## Comparing two means: the t-test
+
+Is mean systolic BP different between women and men?
+
+$$
+t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}
+$$
+
+(This is Welch's t-test, R's default, which doesn't assume equal variances.)
+
+```{r}
+t.test(bp_sys ~ sex, data = nhanes)
+```
+
+Read the output from the bottom up: the two group means, the 95% CI for their difference, then the p-value.
+
+`broom::tidy()` turns messy printed output into a data frame you can use:
+
+```{r}
+t.test(bp_sys ~ sex, data = nhanes) |> tidy()
+```
+
+## Comparing proportions: the chi-square test
+
+Is ever smoking associated with diabetes?
+
+$$
+\chi^2 = \sum \frac{(O - E)^2}{E}
+\qquad
+E = \frac{\text{row total} \times \text{column total}}{\text{grand total}}
+$$
+
+```{r}
+smoke_tab <- table(nhanes$smoke100, nhanes$diabetes)
+smoke_tab
+
+chisq.test(smoke_tab)
+```
+
+## Linear regression: continuous outcome
+
+How is systolic BP related to age, sex and BMI?
+
+$$
+\text{SBP}_i = \beta_0 + \beta_1\,\text{age}_i + \beta_2\,\text{male}_i + \beta_3\,\text{BMI}_i + \varepsilon_i
+$$
+
+```{r}
+sbp_model <- lm(bp_sys ~ age + sex + bmi, data = nhanes)
+summary(sbp_model)
+```
+
+Tidier, with confidence intervals:
+
+```{r}
+tidy(sbp_model, conf.int = TRUE)
+```
+
+**Interpretation:** each coefficient is the expected change in SBP for a one-unit increase in that predictor, **holding the others constant**. For example, the `age` estimate is the average difference in mmHg per extra year of age. `sexmale` compares men with the reference group (women, first alphabetically).
+
+## Logistic regression: binary outcome
+
+What predicts diabetes? For yes/no outcomes we model the **log-odds**:
+
+$$
+\log\left(\frac{p_i}{1 - p_i}\right) = \beta_0 + \beta_1\,\text{age}_i + \beta_2\,\text{BMI}_i + \cdots
+\qquad
+\text{OR} = e^{\beta}
+$$
+
+```{r}
+dm_model <- glm(
+  diabetes ~ age + sex + bmi + phys_active + race_eth,
+  data = nhanes,
+  family = binomial
+)
+
+tidy(dm_model, exponentiate = TRUE, conf.int = TRUE)
+```
+
+`exponentiate = TRUE` converts the coefficients to **odds ratios**. An OR of 1.06 for age means each extra year of age multiplies the odds of diabetes by 1.06 (6% higher odds), adjusting for the other variables.
+
+::: {.callout-tip}
+## Why we made `diabetes` a factor
+`glm()` with `family = binomial` models the probability of the **second** level, so `levels = c("No", "Yes")` makes it model the probability of "Yes". Likewise, `fct_relevel()` chose **White** as the reference group for race/ethnicity.
+:::
+
+### A publication-ready regression table
+
+```{r}
+dm_model |>
+  tbl_regression(
+    exponentiate = TRUE,
+    label = list(
+      age ~ "Age (years)", sex ~ "Sex", bmi ~ "BMI (kg/m²)",
+      phys_active ~ "Physically active", race_eth ~ "Race/ethnicity"
+    )
+  ) |>
+  bold_p() |>
+  bold_labels()
+```
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 1: t-test
+
+Is mean BMI different between people who are and aren't physically active? Run a t-test and state the result in one sentence.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+t.test(bmi ~ phys_active, data = nhanes) |> tidy()
+```
+
+On average, physically active participants had a lower BMI, and the difference is statistically significant (p < 0.05). The `estimate` column gives the size of the difference.
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 2: Chi-square
+
+Is self-reported depression (`depressed`) associated with `sex`? Make the table, then run the test.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+dep_tab <- table(nhanes$sex, nhanes$depressed)
+dep_tab
+chisq.test(dep_tab)
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 3: Linear regression
+
+Fit a model for total cholesterol (`tot_chol`) with age, sex and BMI as predictors. Use `tidy()` with `conf.int = TRUE`. Holding the other variables constant, how much does cholesterol change per year of age?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+chol_model <- lm(tot_chol ~ age + sex + bmi, data = nhanes)
+tidy(chol_model, conf.int = TRUE)
+```
+
+Read the `estimate` for `age`: it's the average change in mmol/L per one-year increase in age, adjusting for sex and BMI.
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 4: Logistic regression
+
+Create a binary hypertension variable (SBP ≥ 130 or DBP ≥ 80) as a factor with levels `"No"` and `"Yes"`. Then fit a logistic regression with age, sex, BMI and `phys_active`, and make a `tbl_regression()` table of odds ratios.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes <- nhanes |>
+  mutate(
+    htn = case_when(
+      bp_sys >= 130 | bp_dia >= 80 ~ "Yes",
+      bp_sys < 130 & bp_dia < 80   ~ "No"
+    ),
+    htn = factor(htn, levels = c("No", "Yes"))
+  )
+
+htn_model <- glm(htn ~ age + sex + bmi + phys_active, data = nhanes, family = binomial)
+
+htn_model |>
+  tbl_regression(exponentiate = TRUE) |>
+  bold_labels()
+```
+:::
+:::
+
+::: {.callout-note icon=false}
+## 🔑 Key Points
+
+- R's formula syntax is `outcome ~ predictors`.
+- `t.test()` compares means and `chisq.test()` tests association between categorical variables.
+- `lm()` fits linear regression and `glm(..., family = binomial)` fits logistic regression.
+- `broom::tidy()` turns output into data frames. Use `exponentiate = TRUE` for odds ratios.
+- `gtsummary::tbl_regression()` makes publication-ready model tables.
+- The first factor level is the reference group, so set it deliberately.
+:::

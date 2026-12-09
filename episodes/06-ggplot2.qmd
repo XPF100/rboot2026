@@ -1,0 +1,265 @@
+---
+title: "6. Visualizing data with ggplot2"
+subtitle: "Day 2 · 09:15 · 90 minutes (45 teaching, 45 exercises)"
+---
+
+::: {.callout-note icon=false}
+## 🧭 Overview
+
+**Questions**
+
+- How do I make clear, attractive plots in R?
+- Which plot suits which kind of variable?
+
+**Objectives**
+
+- Explain the "grammar of graphics": data, aesthetics and geoms.
+- Create histograms, boxplots, scatterplots and bar charts.
+- Use colour, facets, labels and themes.
+- Save a plot with `ggsave()`.
+:::
+
+## Setup
+
+Start a new script, `scripts/day2.R`. We'll recreate yesterday's derived variables:
+
+```{r}
+library(tidyverse)
+
+nhanes <- read_csv("data/nhanes_adults.csv") |>
+  mutate(
+    bmi_cat = case_when(
+      bmi < 18.5 ~ "Underweight",
+      bmi < 25   ~ "Normal",
+      bmi < 30   ~ "Overweight",
+      bmi >= 30  ~ "Obese"
+    ),
+    bmi_cat = factor(bmi_cat, levels = c("Underweight", "Normal", "Overweight", "Obese")),
+    education = factor(education, levels = c("8th Grade", "9 - 11th Grade",
+                                             "High School", "Some College", "College Grad"))
+  )
+```
+
+## The grammar of graphics
+
+Every ggplot is built from the same parts, added in **layers** with `+`:
+
+1. **Data:** the data frame.
+2. **Aesthetics** (`aes()`): which variables map to x, y, colour, fill and so on.
+3. **Geoms:** the shapes that show the data (bars, points, boxes, lines…).
+
+```r
+ggplot(data = <DATA>, mapping = aes(x = <VAR>, y = <VAR>)) +
+  geom_<TYPE>()
+```
+
+## Histograms: one continuous variable
+
+```{r}
+ggplot(nhanes, aes(x = bmi)) +
+  geom_histogram()
+```
+
+R tells you it picked 30 bins. Choose a meaningful bin width instead, and add some style:
+
+```{r}
+ggplot(nhanes, aes(x = bmi)) +
+  geom_histogram(binwidth = 1, fill = "steelblue", colour = "white")
+```
+
+::: {.callout-tip}
+## That warning
+`Removed rows containing non-finite values` means some rows had `NA` for BMI, and ggplot skipped them. Good to know, not an error.
+:::
+
+## Boxplots: continuous by category
+
+```{r}
+ggplot(nhanes, aes(x = bmi_cat, y = bp_sys)) +
+  geom_boxplot()
+```
+
+Colour the boxes by mapping `fill` to a variable **inside** `aes()`:
+
+```{r}
+ggplot(nhanes |> drop_na(bmi_cat), aes(x = bmi_cat, y = bp_sys, fill = bmi_cat)) +
+  geom_boxplot(show.legend = FALSE)
+```
+
+::: {.callout-caution}
+## Inside vs outside `aes()`
+- **Inside** `aes()`: the setting *depends on the data* (`aes(fill = sex)`).
+- **Outside** `aes()`: a fixed setting for everything (`fill = "steelblue"`).
+:::
+
+## Scatterplots: two continuous variables
+
+```{r}
+ggplot(nhanes, aes(x = age, y = bp_sys)) +
+  geom_point(alpha = 0.2)
+```
+
+`alpha` makes points transparent so dense areas stand out. Add a smoothed trend line, coloured by sex:
+
+```{r}
+ggplot(nhanes, aes(x = age, y = bp_sys, colour = sex)) +
+  geom_point(alpha = 0.15) +
+  geom_smooth()
+```
+
+## Bar charts
+
+**Counts** per category: `geom_bar()` counts rows for you.
+
+```{r}
+ggplot(nhanes, aes(x = race_eth)) +
+  geom_bar()
+```
+
+**Pre-calculated values** (like prevalence): summarize first, then use `geom_col()`:
+
+```{r}
+diabetes_by_bmi <- nhanes |>
+  drop_na(diabetes, bmi_cat) |>
+  group_by(bmi_cat) |>
+  summarize(prevalence = mean(diabetes == "Yes") * 100)
+
+ggplot(diabetes_by_bmi, aes(x = bmi_cat, y = prevalence)) +
+  geom_col(fill = "darkorange")
+```
+
+## Making it publication-ready
+
+Labels, a theme and clean axes make a plot worth sharing:
+
+```{r}
+ggplot(diabetes_by_bmi, aes(x = bmi_cat, y = prevalence)) +
+  geom_col(fill = "darkorange") +
+  geom_text(aes(label = round(prevalence, 1)), vjust = -0.4) +
+  labs(
+    title = "Diabetes prevalence rises with BMI",
+    subtitle = "NHANES 2009–2012 adults (unweighted teaching sample)",
+    x = "BMI category",
+    y = "Self-reported diabetes (%)",
+    caption = "Source: CDC NHANES via the NHANES R package"
+  ) +
+  theme_minimal(base_size = 13)
+```
+
+## Facets: small multiples
+
+Split one plot into panels by a categorical variable:
+
+```{r}
+ggplot(nhanes, aes(x = bmi)) +
+  geom_histogram(binwidth = 1, fill = "steelblue", colour = "white") +
+  facet_wrap(~ sex)
+```
+
+## Saving plots
+
+`ggsave()` saves the most recent plot. Set the size and resolution for slides or papers:
+
+```{r}
+#| eval: false
+ggsave("figures/diabetes_by_bmi.png", width = 7, height = 4.5, dpi = 300)
+```
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 1: Sleep
+
+Make a histogram of `sleep_hrs` with `binwidth = 1`. What's the most common amount of sleep?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+ggplot(nhanes, aes(x = sleep_hrs)) +
+  geom_histogram(binwidth = 1, fill = "slateblue", colour = "white")
+```
+
+You should see the tallest bars around 6 to 8 hours, with 7 hours the most common.
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 2: Boxplot
+
+Create a boxplot of `bmi` by `education`, with boxes filled by `education`. Remove participants missing education first. Add a title and axis labels. Bonus: add `coord_flip()`. What does it do?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes |>
+  drop_na(education) |>
+  ggplot(aes(x = education, y = bmi, fill = education)) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(title = "BMI by education level", x = NULL, y = "BMI (kg/m²)") +
+  coord_flip() +
+  theme_minimal()
+```
+
+`coord_flip()` swaps the axes, which is handy when category labels are long. Notice that you can pipe data straight into `ggplot()`.
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 3: Scatterplot
+
+Plot `weight_kg` (x) against `bp_sys` (y), colour the points by `diabetes`, and add a straight-line fit with `geom_smooth(method = "lm")`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+nhanes |>
+  drop_na(diabetes) |>
+  ggplot(aes(x = weight_kg, y = bp_sys, colour = diabetes)) +
+  geom_point(alpha = 0.2) +
+  geom_smooth(method = "lm") +
+  labs(x = "Weight (kg)", y = "Systolic BP (mmHg)", colour = "Diabetes") +
+  theme_minimal()
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 4: Prevalence by two groups
+
+Calculate the prevalence of physical activity (`phys_active == "Yes"`) by `education` **and** `sex`, then make a bar chart with education on the x-axis and bars filled by sex. Use `geom_col(position = "dodge")` to put the bars side by side.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+active <- nhanes |>
+  drop_na(phys_active, education) |>
+  group_by(education, sex) |>
+  summarize(pct_active = mean(phys_active == "Yes") * 100, .groups = "drop")
+
+ggplot(active, aes(x = education, y = pct_active, fill = sex)) +
+  geom_col(position = "dodge") +
+  labs(x = NULL, y = "Physically active (%)", fill = "Sex",
+       title = "Physical activity by education and sex") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+```
+:::
+:::
+
+::: {.callout-warning icon=false}
+## 💪 Challenge 5 (stretch): Your own plot
+
+Pick any question about this dataset. Make a plot to answer it, polish it with labels and a theme, and save it to `figures/`. Share it with your neighbour.
+:::
+
+::: {.callout-note icon=false}
+## 🔑 Key Points
+
+- ggplot builds plots in layers: `ggplot(data, aes(...)) + geom_...()`.
+- Use histograms for one continuous variable, boxplots for continuous by category, scatterplots for two continuous variables, and bar charts for categories.
+- Map variables inside `aes()`, and set fixed styling outside it.
+- `labs()`, `theme_*()` and `facet_wrap()` turn a draft into a publication-ready figure.
+- Save with `ggsave()`.
+:::
