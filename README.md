@@ -12,7 +12,7 @@ A two-day, Carpentries-style introductory R workshop for public health professio
 | `setup.qmd` | Software installation instructions for learners |
 | `episodes/01–10` | The ten lessons (Day 1: 01–05, Day 2: 06–10) |
 | `reference.qmd` | Cheatsheet, glossary, further resources |
-| `instructor-notes.qmd` | Teaching tips, checklist, what to cut if behind |
+| `_instructor-notes.qmd` | Teaching tips, checklist, what to cut if behind (not published; the leading `_` keeps Quarto from rendering it. Rename to `instructor-notes.qmd` and add it back to `_quarto.yml` to republish) |
 | `data-raw/make_data.R` | Builds `data/nhanes_adults.csv` from the NHANES package (runs automatically) |
 | `.github/workflows/publish.yml` | Renders and deploys the site to GitHub Pages |
 | `DESCRIPTION` | R packages needed to build the site (used by GitHub Actions) |

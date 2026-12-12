@@ -38,9 +38,6 @@ website:
           - episodes/10-quarto-reports.qmd
       - text: "Reference"
         href: reference.qmd
-    right:
-      - text: "Instructor notes"
-        href: instructor-notes.qmd
   sidebar:
     style: docked
     contents:
@@ -61,7 +58,6 @@ website:
           - episodes/09-inference.qmd
           - episodes/10-quarto-reports.qmd
       - reference.qmd
-      - instructor-notes.qmd
   page-footer:
     left: "Lesson content licensed [CC BY 4.0](/LICENSE.md). Inspired by The Carpentries teaching model."
     right: "Built with [Quarto](https://quarto.org)"
