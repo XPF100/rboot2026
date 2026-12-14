@@ -1,6 +1,6 @@
 ---
 title: "5. Summaries, recoding & missing data"
-subtitle: "Day 1 · 15:30 · 75 minutes (40 teaching, 35 exercises)"
+subtitle: "Day 1 · 15:15 · 60 minutes (35 teaching, 25 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}
@@ -293,6 +293,6 @@ Prevalence generally climbs as BMI category increases. We'll visualize this tomo
 
 ## End of Day 1 🎉
 
-You went from zero to calculating prevalence by subgroup. Before you leave, write on your sticky notes **one thing that worked** and **one thing to improve**.
+You went from zero to calculating prevalence by subgroup. Before you leave, post **one thing that worked** and **one thing to improve** in the Zoom chat (or send it privately to the instructor).
 
 **Optional homework:** save your scripts and reread one you wrote today. Can you follow your own comments?

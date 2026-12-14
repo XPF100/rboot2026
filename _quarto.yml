@@ -35,7 +35,6 @@ website:
           - episodes/07-tidy-join.qmd
           - episodes/08-descriptive.qmd
           - episodes/09-inference.qmd
-          - episodes/10-quarto-reports.qmd
       - text: "Reference"
         href: reference.qmd
   sidebar:
@@ -56,7 +55,6 @@ website:
           - episodes/07-tidy-join.qmd
           - episodes/08-descriptive.qmd
           - episodes/09-inference.qmd
-          - episodes/10-quarto-reports.qmd
       - reference.qmd
   page-footer:
     left: "Lesson content licensed [CC BY 4.0](/LICENSE.md). Inspired by The Carpentries teaching model."

@@ -1,6 +1,6 @@
 ---
 title: "9. Statistical tests & regression"
-subtitle: "Day 2 · 14:15 · 75 minutes (40 teaching, 35 exercises)"
+subtitle: "Day 2 · 14:45 · 75 minutes (40 teaching, 35 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}
@@ -234,3 +234,15 @@ htn_model |>
 - `gtsummary::tbl_regression()` makes publication-ready model tables.
 - The first factor level is the reference group, so set it deliberately.
 :::
+
+## Workshop wrap-up 🎓
+
+**You did it.** In two days you've gone from your first line of R to cleaning data, making figures and fitting regression models. That's the core workflow many professional analysts use every day.
+
+**Keep the momentum going:**
+
+- Use R for **one small real task at work** this week, even something you'd normally do in Excel.
+- Bookmark the [Reference page](../reference.qmd) for cheatsheets and next-step resources, including **Quarto** for turning your analysis into a report that updates itself.
+- Find your people: an R user group, R-Ladies chapter or the R Epidemiologists community.
+
+Please complete the **post-workshop survey** (link in the Zoom chat). Your feedback shapes the next workshop. Thank you!

@@ -1,6 +1,6 @@
 ---
 title: "8. Descriptive statistics & \"Table 1\""
-subtitle: "Day 2 · 13:30 · 45 minutes (20 teaching, 25 exercises)"
+subtitle: "Day 2 · 13:30 · 60 minutes (30 teaching, 30 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}
@@ -142,7 +142,7 @@ Participants with missing `diabetes` are dropped from the stratified table (gtsu
 
 ::: {.callout-tip .callout-box}
 ## Getting it into Word
-Pipe the table into `as_gt()` and then `gt::gtsave("table1.docx")`, or use `as_flex_table()` with the flextable package, will export the table. Even better, put it in a Quarto report (Lesson 10) and it updates automatically when your data changes.
+To export the table, pipe it into `as_gt()` and then `gt::gtsave("table1.docx")`, or use `as_flex_table()` with the flextable package. Even better, put it in a Quarto report and it updates automatically when your data changes (see the Quarto guide on the [Reference page](../reference.qmd)).
 :::
 
 ::: {.callout-warning .challenge icon=false}

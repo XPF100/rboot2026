@@ -20,7 +20,7 @@ Download and install the latest version of R for your operating system from **<h
 
 ## 2. Install RStudio Desktop
 
-Download the free RStudio Desktop from **<https://posit.co/download/rstudio-desktop/>** and install it with the default options. RStudio already includes **Quarto**, which we'll use on Day 2.
+Download the free RStudio Desktop from **<https://posit.co/download/rstudio-desktop/>** and install it with the default options.
 
 ## 3. Install the workshop packages
 
@@ -44,7 +44,7 @@ If you see `You're ready for the workshop!`, you're done. Messages about "Attach
 
 ::: {.callout-tip .callout-box}
 ## Stuck?
-Take a screenshot of the error and email the instructors before the workshop, or arrive 30 minutes early on Day 1 and a helper will sort it out with you.
+Take a screenshot of the error and email the instructors before the workshop, or join the Zoom call 30 minutes early on Day 1 and we'll sort it out together.
 :::
 
 ## 5. (Optional) Download the data now

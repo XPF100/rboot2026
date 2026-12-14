@@ -259,7 +259,7 @@ ggplot(active, aes(x = education, y = pct_active, fill = sex)) +
 ::: {.callout-warning .challenge icon=false}
 ## Challenge 5 (stretch): Your own plot
 
-Pick any question about this dataset. Make a plot to answer it, polish it with labels and a theme, and save it to `figures/`. Share it with your neighbour.
+Pick any question about this dataset. Make a plot to answer it, polish it with labels and a theme, and save it to `figures/`. Paste a screenshot in the Zoom chat, or share your screen if you'd like to show it.
 :::
 
 ::: {.callout-note .keypoints icon=false}

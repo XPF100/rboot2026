@@ -1,6 +1,6 @@
 ---
 title: "4. Wrangling data with dplyr"
-subtitle: "Day 1 · 14:00 · 75 minutes (40 teaching, 35 exercises)"
+subtitle: "Day 1 · 13:45 · 75 minutes (40 teaching, 35 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}

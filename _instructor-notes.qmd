@@ -9,7 +9,7 @@ This workshop follows the [Carpentries instructor model](https://carpentries.git
 
 - **Live code, don't show slides.** Type everything, narrate as you go, and make (and fix) mistakes in front of learners. It shows that errors are normal.
 - **Go slower than feels natural.** Use a large font (View → Zoom In, 2–3×), and leave code on screen long enough for people to copy it.
-- **Use sticky notes** (pink = stuck, green = done) to check the room's pace without asking "any questions?"
+- **Use Zoom reactions** (✅ Yes = done, ❌ No or Raise hand = stuck) to check the pace without asking "any questions?" Ask learners to clear reactions before each new challenge.
 - **Use helpers.** Aim for 1 helper per 8–10 learners. Helpers circulate during challenges and fix setup issues during the first session.
 - **Challenges are the heart of each lesson.** Don't cut them when you run short. Cut teaching examples instead.
 - **No grades.** Frame challenges as practice. Pair programming during challenges works well with professionals.
@@ -21,7 +21,7 @@ This workshop follows the [Carpentries instructor model](https://carpentries.git
 - [ ] Confirm the site has published and the data download link in Lesson 3 works.
 - [ ] Run every lesson on a fresh install yourself.
 - [ ] Prepare a pre-workshop survey (prior experience, software used, goals) and a post-workshop survey.
-- [ ] Sticky notes in two colours, name tags, and a power strip per table.
+- [ ] Test Zoom screen sharing, reactions and breakout rooms; increase RStudio font size for screen sharing.
 - [ ] Have a [Posit Cloud](https://posit.cloud) project ready as a fallback for anyone whose laptop won't cooperate.
 
 ## Lesson-by-lesson notes
@@ -44,7 +44,7 @@ This workshop follows the [Carpentries instructor model](https://carpentries.git
 
 **9. Inference.** Stress that this teaches the *R mechanics*. Reinforce that real NHANES analyses need survey weights (`survey` package). Reference levels (`fct_relevel`) trip people up, so show how the output changes when you switch them.
 
-**10. Quarto.** The capstone is open-ended. Fast learners can add a map, a second outcome or a Word export. Slower learners can just get the template to render with their name on it. Both are wins.
+**Lesson 10 (Quarto) was removed** to leave catch-up time. The source is kept as `episodes/_10-quarto-reports.qmd`. Use the 16:00 slot on Day 2 to finish Lesson 9 challenges, take questions and collect feedback.
 
 ## If you're running behind
 
