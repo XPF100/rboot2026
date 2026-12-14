@@ -168,3 +168,9 @@ table.schedule tr.break td { font-style: italic; opacity: 0.75; background: #f6f
 .sticky-note { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 0.25rem; font-weight: 600; }
 .sticky-green { background: #c8f7c5; color: #1e4620; }
 .sticky-pink  { background: #ffd1dc; color: #6b1a2c; }
+
+// Show operators exactly as typed (<=, >=, !=, <-, |>): turn off font ligatures in code
+code, pre, kbd, samp, .sourceCode, div.sourceCode, pre.sourceCode, code span {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0, "clig" 0;
+}
