@@ -52,10 +52,10 @@ Each **lesson** (or *episode*) includes teaching time and exercise time. Times a
 <tr><td>11:00</td><td><a href="episodes/02-r-basics.html">2. R building blocks</a></td><td>Use objects, functions, vectors and missing values</td></tr>
 <tr class="break"><td>12:00</td><td>🥪 Lunch</td><td></td></tr>
 <tr><td>13:00</td><td><a href="episodes/03-data-frames.html">3. Importing & exploring data</a></td><td>Read a CSV and inspect a data frame</td></tr>
-<tr><td>13:45</td><td><a href="episodes/04-dplyr.html">4. Wrangling data with dplyr</a></td><td>Select, filter, sort and create variables</td></tr>
-<tr class="break"><td>15:00</td><td>☕ Afternoon break</td><td></td></tr>
-<tr><td>15:15</td><td><a href="episodes/05-summarize-recode.html">5. Summaries, recoding & missing data</a></td><td>Calculate prevalence by group and build categories</td></tr>
-<tr><td>16:15</td><td>Wrap-up, questions & feedback</td><td>Reflect on Day 1</td></tr>
+<tr><td>14:00</td><td><a href="episodes/04-dplyr.html">4. Wrangling data with dplyr</a></td><td>Select, filter, sort and create variables</td></tr>
+<tr class="break"><td>15:15</td><td>☕ Afternoon break</td><td></td></tr>
+<tr><td>15:30</td><td><a href="episodes/05-summarize-recode.html">5. Summaries, recoding & missing data</a></td><td>Calculate prevalence by group and build categories</td></tr>
+<tr><td>16:45</td><td>Wrap-up, questions & feedback</td><td>Reflect on Day 1</td></tr>
 </tbody>
 </table>
 ```

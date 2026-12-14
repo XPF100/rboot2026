@@ -1,6 +1,6 @@
 ---
 title: "5. Summaries, recoding & missing data"
-subtitle: "Day 1 · 15:15 · 60 minutes (35 teaching, 25 exercises)"
+subtitle: "Day 1 · 15:30 · 75 minutes (40 teaching, 35 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}

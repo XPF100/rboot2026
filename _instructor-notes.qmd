@@ -44,7 +44,7 @@ This workshop follows the [Carpentries instructor model](https://carpentries.git
 
 **9. Inference.** Stress that this teaches the *R mechanics*. Reinforce that real NHANES analyses need survey weights (`survey` package). Reference levels (`fct_relevel`) trip people up, so show how the output changes when you switch them.
 
-**Lesson 10 (Quarto) was removed** to leave catch-up time. The source is kept as `episodes/_10-quarto-reports.qmd`. The site lists 10:00–17:00, but plan to finish around 16:30 each day. Use the 16:00 slot on Day 2 to finish Lesson 9 challenges, take questions and collect feedback.
+**Lesson 10 (Quarto) was removed** to leave catch-up time. The source is kept as `episodes/_10-quarto-reports.qmd`. Use the 16:00 slot on Day 2 to finish Lesson 9 challenges, take questions and collect feedback.
 
 ## If you're running behind
 
