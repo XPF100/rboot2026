@@ -203,7 +203,7 @@ $$
 mean(nhanes$diabetes == "Yes", na.rm = TRUE)
 ```
 
-Roughly one in ten adults in this sample report diabetes. In the next lessons we'll calculate this *by group* in a much cleaner way.
+About 11% of adults in this sample report diabetes. In the next lessons we'll calculate this *by group* in a much cleaner way.
 :::
 :::
 

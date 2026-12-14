@@ -142,7 +142,7 @@ Participants with missing `diabetes` are dropped from the stratified table (gtsu
 
 ::: {.callout-tip .callout-box}
 ## Getting it into Word
-`as_gt()` and `gt::gtsave("table1.docx")`, or `as_flex_table()` with the flextable package, will export the table. Even better, put it in a Quarto report (Lesson 10) and it updates automatically when your data changes.
+Pipe the table into `as_gt()` and then `gt::gtsave("table1.docx")`, or use `as_flex_table()` with the flextable package, will export the table. Even better, put it in a Quarto report (Lesson 10) and it updates automatically when your data changes.
 :::
 
 ::: {.callout-warning .challenge icon=false}

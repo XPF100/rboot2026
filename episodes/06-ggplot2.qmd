@@ -135,10 +135,10 @@ ggplot(diabetes_by_bmi, aes(x = bmi_cat, y = prevalence)) +
 
 ## Making it publication-ready
 
-Labels, a theme and clean axes make a plot worth sharing:
+Labels, a theme and clean axes make a plot worth sharing. This time we save the plot as an object so we can reuse it:
 
 ```{r}
-ggplot(diabetes_by_bmi, aes(x = bmi_cat, y = prevalence)) +
+diabetes_plot <- ggplot(diabetes_by_bmi, aes(x = bmi_cat, y = prevalence)) +
   geom_col(fill = "darkorange") +
   geom_text(aes(label = round(prevalence, 1)), vjust = -0.4) +
   labs(
@@ -149,6 +149,8 @@ ggplot(diabetes_by_bmi, aes(x = bmi_cat, y = prevalence)) +
     caption = "Source: CDC NHANES via the NHANES R package"
   ) +
   theme_minimal(base_size = 13)
+
+diabetes_plot    # type the object's name to show the plot
 ```
 
 ## Facets: small multiples
@@ -163,11 +165,12 @@ ggplot(nhanes, aes(x = bmi)) +
 
 ## Saving plots
 
-`ggsave()` saves the most recent plot. Set the size and resolution for slides or papers:
+`ggsave()` saves the plot you give it with `plot =` (if you leave that out, it saves the most recent plot you displayed). Set the size and resolution for slides or papers:
 
 ```{r}
 #| eval: false
-ggsave("figures/diabetes_by_bmi.png", width = 7, height = 4.5, dpi = 300)
+ggsave("figures/diabetes_by_bmi.png", plot = diabetes_plot,
+       width = 7, height = 4.5, dpi = 300)
 ```
 
 ::: {.callout-warning .challenge icon=false}
@@ -183,7 +186,7 @@ ggplot(nhanes, aes(x = sleep_hrs)) +
   geom_histogram(binwidth = 1, fill = "slateblue", colour = "white")
 ```
 
-You should see the tallest bars around 6 to 8 hours, with 7 hours the most common.
+You should see the tallest bars around 6 to 8 hours, with 7 hours the most common (8 hours is a very close second).
 :::
 :::
 
