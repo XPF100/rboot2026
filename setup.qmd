@@ -30,17 +30,39 @@ Open **RStudio** (not R). Copy the code below into the **Console** (the pane wit
 install.packages(c("tidyverse", "broom", "broom.helpers", "gtsummary", "NHANES"))
 ```
 
+**gtsummary is optional.** It's used for short demos on Day 2. If it won't install, you can still do every lesson.
+
 ## 4. Check that everything works
 
 Run this in the Console:
 
 ```r
 library(tidyverse)
-library(gtsummary)
+library(broom)
 cat("You're ready for the workshop!\n")
 ```
 
 If you see `You're ready for the workshop!`, you're done. Messages about "Attaching core tidyverse packages" and "Conflicts" are normal.
+
+::: {.callout-caution .caution}
+## Getting a 403 error when installing packages?
+A 403 usually means a work firewall is blocking the download. Try these in order:
+
+1. **Use a different package server.** Run this in the Console, then try installing again:
+
+   ```r
+   options(repos = c(CRAN = "https://packagemanager.posit.co/cran/latest"))
+   install.packages(c("tidyverse", "broom", "gtsummary"))
+   ```
+
+   To keep this setting, go to **Tools → Global Options → Packages** and change the **Primary CRAN repository**.
+
+2. **Use Posit Cloud.** Create a free account at <https://posit.cloud>, start a new RStudio project, upload `nhanes_adults.csv` into a `data` folder, and run the install line above there. It runs in your browser, so your work firewall doesn't block the installs.
+
+3. **Use a personal computer or home network** if you have one.
+
+If only **gtsummary** fails, don't worry: it's optional.
+:::
 
 ::: {.callout-tip .callout-box}
 ## Stuck?

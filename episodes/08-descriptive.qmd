@@ -18,7 +18,8 @@ subtitle: "Day 2 · 14:00 · 60 minutes (30 teaching, 30 exercises)"
 
 - Calculate the mean, SD, median and IQR, overall and by group.
 - Calculate counts and percentages for categorical variables.
-- Build a formatted Table 1 with `gtsummary::tbl_summary()`.
+- Build a Table 1 stratified by an outcome using dplyr and tidyr.
+- See how `gtsummary::tbl_summary()` automates Table 1 (optional).
 :::
 ::::
 :::
@@ -27,7 +28,6 @@ subtitle: "Day 2 · 14:00 · 60 minutes (30 teaching, 30 exercises)"
 
 ```{r}
 library(tidyverse)
-library(gtsummary)
 
 nhanes <- read_csv("data/nhanes_adults.csv") |>
   mutate(
@@ -102,21 +102,89 @@ nhanes |>
   mutate(pct = n / sum(n) * 100)
 ```
 
-## Table 1 in one step with gtsummary
+## Building a Table 1 by hand
 
-Building Table 1 by hand and copying numbers into Word is slow and error-prone. `tbl_summary()` does it for you:
+A "Table 1" describes the study population, usually split by the outcome. We can build one with tools you already know: `group_by()` and `summarize()` (Lesson 5a) and `pivot_wider()` (Lesson 7). We'll compare people with and without diabetes.
+
+$$
+\text{Continuous rows: } \bar{x}\ (s)
+\qquad
+\text{Categorical rows: } n\ \left(\frac{n_{\text{category}}}{n_{\text{group}}} \times 100\%\right)
+$$
+
+**Step 1: the sample size in each group.**
 
 ```{r}
-nhanes |>
-  select(age, sex, race_eth, bmi, bmi_cat, bp_sys, phys_active) |>
-  tbl_summary()
+nhanes_dm <- nhanes |>
+  drop_na(diabetes)
+
+nhanes_dm |>
+  count(diabetes)
 ```
 
-By default it shows the **median (IQR)** for continuous variables and **n (%)** for categorical ones, and reports missing values as *Unknown*.
-
-### Stratified by an outcome, with tidy labels
+**Step 2: continuous variables as mean (SD).** `paste0()` glues numbers and text together into one label, and `round()` keeps one decimal place:
 
 ```{r}
+table1_cont <- nhanes_dm |>
+  group_by(diabetes) |>
+  summarize(
+    age = paste0(round(mean(age), 1), " (", round(sd(age), 1), ")"),
+    bmi = paste0(round(mean(bmi, na.rm = TRUE), 1), " (", round(sd(bmi, na.rm = TRUE), 1), ")"),
+    bp_sys = paste0(round(mean(bp_sys, na.rm = TRUE), 1), " (", round(sd(bp_sys, na.rm = TRUE), 1), ")")
+  ) |>
+  pivot_longer(-diabetes, names_to = "characteristic", values_to = "value") |>
+  pivot_wider(names_from = diabetes, values_from = value)
+
+table1_cont
+```
+
+`pivot_longer()` puts one variable per row, then `pivot_wider()` gives one column per diabetes group, which is the shape of a Table 1.
+
+**Step 3: categorical variables as n (%).** Percentages are calculated **within** each diabetes group:
+
+```{r}
+table1_sex <- nhanes_dm |>
+  count(diabetes, sex) |>
+  group_by(diabetes) |>
+  mutate(value = paste0(n, " (", round(n / sum(n) * 100, 1), "%)")) |>
+  ungroup() |>
+  mutate(characteristic = paste("Sex:", sex)) |>
+  select(characteristic, diabetes, value) |>
+  pivot_wider(names_from = diabetes, values_from = value)
+
+table1_sex
+```
+
+**Step 4: stack the pieces and add readable labels.** `bind_rows()` stacks data frames with the same columns on top of each other:
+
+```{r}
+table1 <- bind_rows(table1_cont, table1_sex) |>
+  mutate(characteristic = case_when(
+    characteristic == "age"    ~ "Age (years), mean (SD)",
+    characteristic == "bmi"    ~ "BMI (kg/m²), mean (SD)",
+    characteristic == "bp_sys" ~ "Systolic BP (mmHg), mean (SD)",
+    TRUE ~ paste0(characteristic, ", n (%)")
+  ))
+
+table1
+```
+
+Save it, then open `table1.csv` in Excel and paste it into Word:
+
+```{r}
+#| eval: false
+write_csv(table1, "table1.csv")
+```
+
+Because the table comes from code, rerunning the script updates every number if the data change.
+
+::: {.callout-tip .callout-box}
+## Demo: Table 1 in one step with gtsummary
+The **gtsummary** package automates all of the above, including p-values and formatting. Watch this demo, and type along only if `library(gtsummary)` works on your computer. If installing it gave you an error (such as a 403 from a work firewall), skip it: you already know how to build a Table 1 by hand.
+
+```{r}
+library(gtsummary)
+
 nhanes |>
   select(diabetes, age, sex, race_eth, bmi, bp_sys, phys_active) |>
   tbl_summary(
@@ -138,11 +206,7 @@ nhanes |>
   bold_labels()
 ```
 
-Participants with missing `diabetes` are dropped from the stratified table (gtsummary prints a message telling you so). We'll unpack what those p-values mean in the next lesson.
-
-::: {.callout-tip .callout-box}
-## Getting it into Word
-To export the table, pipe it into `as_gt()` and then `gt::gtsave("table1.docx")`, or use `as_flex_table()` with the flextable package. Even better, put it in a Quarto report and it updates automatically when your data changes (see the Quarto guide on the [Reference page](../reference.qmd)).
+Participants with missing `diabetes` are dropped (gtsummary prints a message telling you so). To export it to Word, pipe the table into `as_gt()` and then `gt::gtsave("table1.docx")`. We'll unpack what p-values mean in the next lesson.
 :::
 
 ::: {.callout-warning .challenge icon=false}
@@ -192,7 +256,42 @@ nhanes |>
 ::: {.callout-warning .challenge icon=false}
 ## Challenge 3: Your own Table 1
 
-Create a Table 1 stratified by **`smoke100`** (ever smoker) that includes age, sex, education, BMI, systolic BP and self-rated health. Show continuous variables as mean (SD), give the rows readable labels, and add p-values.
+Build a Table 1 stratified by **`smoke100`** (ever smoked 100+ cigarettes) with age and BMI as mean (SD) and sex as n (%). Remove people with missing `smoke100` first.
+
+::: {.callout-tip .solution collapse="true"}
+## Solution
+
+```{r}
+nhanes_smk <- nhanes |>
+  drop_na(smoke100)
+
+smk_cont <- nhanes_smk |>
+  group_by(smoke100) |>
+  summarize(
+    age = paste0(round(mean(age), 1), " (", round(sd(age), 1), ")"),
+    bmi = paste0(round(mean(bmi, na.rm = TRUE), 1), " (", round(sd(bmi, na.rm = TRUE), 1), ")")
+  ) |>
+  pivot_longer(-smoke100, names_to = "characteristic", values_to = "value") |>
+  pivot_wider(names_from = smoke100, values_from = value)
+
+smk_sex <- nhanes_smk |>
+  count(smoke100, sex) |>
+  group_by(smoke100) |>
+  mutate(value = paste0(n, " (", round(n / sum(n) * 100, 1), "%)")) |>
+  ungroup() |>
+  mutate(characteristic = paste("Sex:", sex)) |>
+  select(characteristic, smoke100, value) |>
+  pivot_wider(names_from = smoke100, values_from = value)
+
+bind_rows(smk_cont, smk_sex)
+```
+:::
+:::
+
+::: {.callout-warning .challenge icon=false}
+## Challenge 4 (optional, needs gtsummary): Table 1 with gtsummary
+
+If `library(gtsummary)` works for you, make a similar table with `tbl_summary()`, adding education, systolic BP and self-rated health, readable labels and p-values.
 
 ::: {.callout-tip .solution collapse="true"}
 ## Solution
@@ -222,5 +321,6 @@ nhanes |>
 
 - Report the mean (SD) for symmetric data and the median (IQR) for skewed data.
 - `count()` + `mutate(pct = n / sum(n) * 100)` gives percentages. Add `group_by()` for within-group percentages.
-- `gtsummary::tbl_summary()` builds a reproducible, publication-ready Table 1.
+- `paste0()`, `pivot_wider()` and `bind_rows()` turn summaries into a Table 1 you can save and update.
+- `gtsummary::tbl_summary()` automates Table 1 when the package is available.
 :::

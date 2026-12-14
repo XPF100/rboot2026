@@ -18,7 +18,7 @@ subtitle: "Day 2 · 15:15 · 75 minutes (40 teaching, 35 exercises)"
 
 - Run a two-sample t-test and a chi-square test.
 - Fit a linear regression with `lm()` and a logistic regression with `glm()`.
-- Turn model output into tidy tables with `broom` and `gtsummary`.
+- Turn model output into tidy tables with `broom`.
 - Interpret coefficients and odds ratios in plain language.
 :::
 ::::
@@ -34,7 +34,6 @@ We focus on **how to run** common analyses in R and read the output. Choosing th
 ```{r}
 library(tidyverse)
 library(broom)
-library(gtsummary)
 
 nhanes <- read_csv("data/nhanes_adults.csv") |>
   mutate(
@@ -133,9 +132,31 @@ tidy(dm_model, exponentiate = TRUE, conf.int = TRUE)
 `glm()` with `family = binomial` models the probability of the **second** level, so `levels = c("No", "Yes")` makes it model the probability of "Yes". Likewise, `fct_relevel()` chose **White** as the reference group for race/ethnicity.
 :::
 
-### A publication-ready regression table
+### A clean table of odds ratios
+
+Keep the rows and columns you'd report, and round them:
 
 ```{r}
+tidy(dm_model, exponentiate = TRUE, conf.int = TRUE) |>
+  filter(term != "(Intercept)") |>
+  mutate(
+    OR = round(estimate, 2),
+    lower_95 = round(conf.low, 2),
+    upper_95 = round(conf.high, 2),
+    p = format.pval(p.value, digits = 2, eps = 0.001)   # shows "<0.001" for tiny p-values
+  ) |>
+  select(term, OR, lower_95, upper_95, p)
+```
+
+Like Table 1, you can save this with `write_csv()` and paste it into Word.
+
+::: {.callout-tip .callout-box}
+## Demo: a formatted table with gtsummary
+Watch this demo, and type along only if `library(gtsummary)` works on your computer. If it doesn't, skip it: the table above has the same numbers.
+
+```{r}
+library(gtsummary)
+
 dm_model |>
   tbl_regression(
     exponentiate = TRUE,
@@ -147,6 +168,7 @@ dm_model |>
   bold_p() |>
   bold_labels()
 ```
+:::
 
 ::: {.callout-warning .challenge icon=false}
 ## Challenge 1: t-test
@@ -200,7 +222,7 @@ Read the `estimate` for `age`: it's the average change in mmol/L per one-year in
 ::: {.callout-warning .challenge icon=false}
 ## Challenge 4: Logistic regression
 
-Create a binary hypertension variable (SBP ≥ 130 or DBP ≥ 80) as a factor with levels `"No"` and `"Yes"`. Then fit a logistic regression with age, sex, BMI and `phys_active`, and make a `tbl_regression()` table of odds ratios.
+Create a binary hypertension variable (SBP ≥ 130 or DBP ≥ 80) as a factor with levels `"No"` and `"Yes"`. Then fit a logistic regression with age, sex, BMI and `phys_active`, and make a table of odds ratios with 95% confidence intervals. (If gtsummary works for you, try `tbl_regression()` too.)
 
 ::: {.callout-tip .solution collapse="true"}
 ## Solution
@@ -217,10 +239,18 @@ nhanes <- nhanes |>
 
 htn_model <- glm(htn ~ age + sex + bmi + phys_active, data = nhanes, family = binomial)
 
-htn_model |>
-  tbl_regression(exponentiate = TRUE) |>
-  bold_labels()
+tidy(htn_model, exponentiate = TRUE, conf.int = TRUE) |>
+  filter(term != "(Intercept)") |>
+  mutate(
+    OR = round(estimate, 2),
+    lower_95 = round(conf.low, 2),
+    upper_95 = round(conf.high, 2),
+    p = format.pval(p.value, digits = 2, eps = 0.001)   # shows "<0.001" for tiny p-values
+  ) |>
+  select(term, OR, lower_95, upper_95, p)
 ```
+
+With gtsummary: `htn_model |> tbl_regression(exponentiate = TRUE) |> bold_labels()`
 :::
 :::
 
@@ -231,7 +261,7 @@ htn_model |>
 - `t.test()` compares means and `chisq.test()` tests association between categorical variables.
 - `lm()` fits linear regression and `glm(..., family = binomial)` fits logistic regression.
 - `broom::tidy()` turns output into data frames. Use `exponentiate = TRUE` for odds ratios.
-- `gtsummary::tbl_regression()` makes publication-ready model tables.
+- `gtsummary::tbl_regression()` formats model tables when the package is available.
 - The first factor level is the reference group, so set it deliberately.
 :::
 
