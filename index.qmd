@@ -23,7 +23,7 @@ This workshop follows the [Carpentries](https://carpentries.org) teaching model:
 | | |
 |---|---|
 | **Dates** | Monday 12/14 – Tuesday 12/15 |
-| **Time** | 10:00 – 16:30 both days |
+| **Time** | 10:00 – 17:00 both days |
 | **Location** | Online via Zoom (link sent by email) |
 | **Instructors** | Alex Edwards, MSPH |
 
@@ -55,7 +55,7 @@ Each **lesson** (or *episode*) includes teaching time and exercise time. Times a
 <tr><td>13:45</td><td><a href="episodes/04-dplyr.html">4. Wrangling data with dplyr</a></td><td>Select, filter, sort and create variables</td></tr>
 <tr class="break"><td>15:00</td><td>☕ Afternoon break</td><td></td></tr>
 <tr><td>15:15</td><td><a href="episodes/05-summarize-recode.html">5. Summaries, recoding & missing data</a></td><td>Calculate prevalence by group and build categories</td></tr>
-<tr><td>16:15</td><td>Wrap-up & feedback</td><td>Reflect on Day 1</td></tr>
+<tr><td>16:15</td><td>Wrap-up, questions & feedback</td><td>Reflect on Day 1</td></tr>
 </tbody>
 </table>
 ```
