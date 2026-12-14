@@ -227,7 +227,7 @@ nhanes |>
 :::
 
 ::: {.callout-warning .challenge icon=false}
-## Challenge 4: Count
+## Challenge 4 (stretch): Count
 
 How many participants are in each combination of `race_eth` and `phys_active`?
 

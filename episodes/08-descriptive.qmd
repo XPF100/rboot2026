@@ -1,6 +1,6 @@
 ---
 title: "8. Descriptive statistics & \"Table 1\""
-subtitle: "Day 2 · 13:30 · 60 minutes (30 teaching, 30 exercises)"
+subtitle: "Day 2 · 14:00 · 60 minutes (30 teaching, 30 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}
@@ -69,7 +69,7 @@ nhanes |>
   )
 ```
 
-By group, exactly as in Lesson 5:
+By group, exactly as in Lesson 5a:
 
 ```{r}
 nhanes |>

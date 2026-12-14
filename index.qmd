@@ -54,8 +54,8 @@ Each **lesson** (or *episode*) includes teaching time and exercise time. Times a
 <tr><td>13:00</td><td><a href="episodes/03-data-frames.html">3. Importing & exploring data</a></td><td>Read a CSV and inspect a data frame</td></tr>
 <tr><td>14:00</td><td><a href="episodes/04-dplyr.html">4. Wrangling data with dplyr</a></td><td>Select, filter, sort and create variables</td></tr>
 <tr class="break"><td>15:15</td><td>☕ Afternoon break</td><td></td></tr>
-<tr><td>15:30</td><td><a href="episodes/05-summarize-recode.html">5. Summaries, recoding & missing data</a></td><td>Calculate prevalence by group and build categories</td></tr>
-<tr><td>16:45</td><td>Wrap-up, questions & feedback</td><td>Reflect on Day 1</td></tr>
+<tr><td>15:30</td><td><a href="episodes/05-summarize-recode.html">5a. Summaries & prevalence by group</a></td><td>Calculate statistics and prevalence by group</td></tr>
+<tr><td>16:15</td><td>Catch-up, questions & wrap-up</td><td>Finish challenges and reflect on Day 1</td></tr>
 </tbody>
 </table>
 ```
@@ -66,14 +66,14 @@ Each **lesson** (or *episode*) includes teaching time and exercise time. Times a
 <table class="table schedule">
 <thead><tr><th>Time</th><th>Session</th><th>You'll be able to…</th></tr></thead>
 <tbody>
-<tr><td>10:00</td><td>Day 1 recap & questions</td><td>Warm up</td></tr>
-<tr><td>10:15</td><td><a href="episodes/06-ggplot2.html">6. Visualizing data with ggplot2</a></td><td>Build histograms, boxplots, scatterplots and bar charts</td></tr>
-<tr><td>11:30</td><td><a href="episodes/07-tidy-join.html">7. Reshaping & joining data</a></td><td>Pivot surveillance data and calculate rates per 100,000</td></tr>
-<tr class="break"><td>12:30</td><td>🥪 Lunch</td><td></td></tr>
-<tr><td>13:30</td><td><a href="episodes/08-descriptive.html">8. Descriptive statistics & "Table 1"</a></td><td>Summarize a study population</td></tr>
-<tr class="break"><td>14:30</td><td>☕ Afternoon break</td><td></td></tr>
-<tr><td>14:45</td><td><a href="episodes/09-inference.html">9. Statistical tests & regression</a></td><td>Run t-tests, chi-square, linear and logistic regression</td></tr>
-<tr><td>16:00</td><td>Wrap-up, catch-up & feedback</td><td>Finish any challenges and plan where to go from here</td></tr>
+<tr><td>10:00</td><td><a href="episodes/05b-recode-missing.html">5b. Recoding & missing data</a></td><td>Recap Day 1, build categories and handle missing values</td></tr>
+<tr><td>10:45</td><td><a href="episodes/06-ggplot2.html">6. Visualizing data with ggplot2</a></td><td>Build histograms, boxplots, scatterplots and bar charts</td></tr>
+<tr class="break"><td>12:00</td><td>🥪 Lunch</td><td></td></tr>
+<tr><td>13:00</td><td><a href="episodes/07-tidy-join.html">7. Reshaping & joining data</a></td><td>Pivot surveillance data and calculate rates per 100,000</td></tr>
+<tr><td>14:00</td><td><a href="episodes/08-descriptive.html">8. Descriptive statistics & "Table 1"</a></td><td>Summarize a study population</td></tr>
+<tr class="break"><td>15:00</td><td>☕ Afternoon break</td><td></td></tr>
+<tr><td>15:15</td><td><a href="episodes/09-inference.html">9. Statistical tests & regression</a></td><td>Run t-tests, chi-square, linear and logistic regression</td></tr>
+<tr><td>16:30</td><td>Wrap-up & feedback</td><td>Plan where to go from here</td></tr>
 </tbody>
 </table>
 ```

@@ -1,6 +1,6 @@
 ---
 title: "6. Visualizing data with ggplot2"
-subtitle: "Day 2 · 10:15 · 75 minutes (40 teaching, 35 exercises)"
+subtitle: "Day 2 · 10:45 · 75 minutes (40 teaching, 35 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}
@@ -26,7 +26,7 @@ subtitle: "Day 2 · 10:15 · 75 minutes (40 teaching, 35 exercises)"
 
 ## Setup
 
-Start a new script, `scripts/day2.R`. We'll recreate yesterday's derived variables:
+Keep working in `scripts/day2.R`. This code recreates the variables from Lesson 5b, so the lesson works even if you restart R:
 
 ```{r}
 library(tidyverse)

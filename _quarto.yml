@@ -31,6 +31,7 @@ website:
           - episodes/05-summarize-recode.qmd
       - text: "Day 2"
         menu:
+          - episodes/05b-recode-missing.qmd
           - episodes/06-ggplot2.qmd
           - episodes/07-tidy-join.qmd
           - episodes/08-descriptive.qmd
@@ -51,6 +52,7 @@ website:
           - episodes/05-summarize-recode.qmd
       - section: "Day 2: From wrangler to hero"
         contents:
+          - episodes/05b-recode-missing.qmd
           - episodes/06-ggplot2.qmd
           - episodes/07-tidy-join.qmd
           - episodes/08-descriptive.qmd

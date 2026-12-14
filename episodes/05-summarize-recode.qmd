@@ -1,6 +1,6 @@
 ---
-title: "5. Summaries, recoding & missing data"
-subtitle: "Day 1 · 15:30 · 75 minutes (40 teaching, 35 exercises)"
+title: "5a. Summaries & prevalence by group"
+subtitle: "Day 1 · 15:30 · 45 minutes (25 teaching, 20 exercises)"
 ---
 
 ::: {.callout-note .overview icon=false}
@@ -11,17 +11,13 @@ subtitle: "Day 1 · 15:30 · 75 minutes (40 teaching, 35 exercises)"
 #### Questions
 
 - How do I calculate statistics such as prevalence for each group?
-- How do I turn a continuous measure into categories?
-- How do I control the order of categories?
-- How should I handle missing data?
 :::
 ::: {.overview-col}
 #### Objectives
 
+- Use `summarize()` to collapse data to summary statistics.
 - Use `group_by()` with `summarize()` to calculate group statistics.
-- Recode variables with `case_when()` and `if_else()`.
-- Set category order with `factor()`.
-- Count and handle missing values with `is.na()` and `drop_na()`.
+- Calculate prevalence by group.
 :::
 ::::
 :::
@@ -105,87 +101,6 @@ nhanes |>
 
 `.groups = "drop"` removes the grouping afterwards, which is a good habit.
 
-## Recoding with `case_when()`
-
-Let's create WHO adult BMI categories:
-
-| BMI (kg/m²) | Category |
-|---|---|
-| < 18.5 | Underweight |
-| 18.5 to < 25 | Normal |
-| 25 to < 30 | Overweight |
-| ≥ 30 | Obese |
-
-`case_when()` checks conditions **in order** and uses the first one that's TRUE:
-
-```{r}
-nhanes <- nhanes |>
-  mutate(
-    bmi_cat = case_when(
-      bmi < 18.5 ~ "Underweight",
-      bmi < 25   ~ "Normal",
-      bmi < 30   ~ "Overweight",
-      bmi >= 30  ~ "Obese"
-    )
-  )
-
-nhanes |> count(bmi_cat)
-```
-
-Rows where `bmi` is `NA` match no condition, so they stay `NA`. That's exactly what we want.
-
-For a simple two-way split, `if_else()` is shorter:
-
-```{r}
-nhanes <- nhanes |>
-  mutate(age_group = if_else(age >= 65, "65+", "18-64"))
-
-nhanes |> count(age_group)
-```
-
-## Ordering categories with factors
-
-Notice that `count(bmi_cat)` listed the categories **alphabetically**. For ordered categories, convert to a **factor** with the levels in the order you want:
-
-```{r}
-nhanes <- nhanes |>
-  mutate(
-    bmi_cat = factor(bmi_cat, levels = c("Underweight", "Normal", "Overweight", "Obese"))
-  )
-
-nhanes |> count(bmi_cat)
-```
-
-Factor order controls the order in tables and plots, and which group is the **reference** in regression models (Lesson 9).
-
-## Handling missing data
-
-First, **find out** how much is missing:
-
-```{r}
-nhanes |>
-  summarize(
-    missing_bmi = sum(is.na(bmi)),
-    missing_sbp = sum(is.na(bp_sys)),
-    pct_missing_sbp = mean(is.na(bp_sys)) * 100
-  )
-```
-
-Then decide how to handle it. Common options:
-
-```{r}
-# Drop rows missing a *specific* variable
-nhanes |> drop_na(bp_sys) |> nrow()
-
-# Drop rows missing *any* of several variables
-nhanes |> drop_na(bp_sys, bmi, diabetes) |> nrow()
-```
-
-::: {.callout-caution .caution}
-## Think before you drop
-`drop_na()` with no columns listed removes any row with *any* missing value. In this dataset that would remove everyone who never smoked (because `smoke_now` is blank for them). Always name the columns you need for the analysis at hand, and report how many observations you excluded.
-:::
-
 ::: {.callout-warning .challenge icon=false}
 ## Challenge 1: Group summaries
 
@@ -207,92 +122,18 @@ nhanes |>
 :::
 :::
 
-::: {.callout-warning .challenge icon=false}
-## Challenge 2: Hypertension prevalence
-
-Using the 2017 ACC/AHA threshold, create a variable `htn` that is `"Yes"` if systolic BP ≥ 130 **or** diastolic BP ≥ 80, and `"No"` otherwise. (Hint: `|` means *or*.) Then calculate the prevalence of high blood pressure by `age_group`.
-
-$$
-\text{Prevalence}\ (\%) = \frac{\text{n with } htn = \text{Yes}}{\text{n with BP measured}} \times 100
-$$
-
-::: {.callout-tip .solution collapse="true"}
-## Solution
-
-```{r}
-nhanes <- nhanes |>
-  mutate(htn = case_when(
-    bp_sys >= 130 | bp_dia >= 80 ~ "Yes",
-    bp_sys < 130 & bp_dia < 80   ~ "No"
-  ))
-
-nhanes |>
-  filter(!is.na(htn)) |>
-  group_by(age_group) |>
-  summarize(
-    n = n(),
-    prevalence_pct = mean(htn == "Yes") * 100
-  )
-```
-
-Why not use `TRUE ~ "No"` as the last line? Because it would label people with **missing** BP as "No". Being explicit keeps missing as missing.
-
-This is based on a single exam visit, so it isn't a clinical diagnosis.
-:::
-:::
-
-::: {.callout-warning .challenge icon=false}
-## Challenge 3: Order a factor
-
-Self-rated health (`health_gen`) has natural order: Excellent, Very good, Good, Fair, Poor. Convert it to a factor with that order, then count each level.
-
-::: {.callout-tip .solution collapse="true"}
-## Solution
-
-```{r}
-nhanes <- nhanes |>
-  mutate(health_gen = factor(health_gen,
-    levels = c("Excellent", "Very good", "Good", "Fair", "Poor")))
-
-nhanes |> count(health_gen)
-```
-:::
-:::
-
-::: {.callout-warning .challenge icon=false}
-## Challenge 4 (stretch): Diabetes by BMI category
-
-Calculate the prevalence of diabetes in each `bmi_cat`. What pattern do you see?
-
-::: {.callout-tip .solution collapse="true"}
-## Solution
-
-```{r}
-nhanes |>
-  filter(!is.na(diabetes), !is.na(bmi_cat)) |>
-  group_by(bmi_cat) |>
-  summarize(
-    n = n(),
-    prevalence_pct = mean(diabetes == "Yes") * 100
-  )
-```
-
-Prevalence generally climbs as BMI category increases. We'll visualize this tomorrow morning.
-:::
-:::
-
 ::: {.callout-note .keypoints icon=false}
 ## Key Points
 
 - `group_by()` + `summarize()` calculates statistics for each group.
 - `mean(condition)` gives a proportion. Multiply by 100 for a percentage.
-- `case_when()` recodes using ordered conditions, and `if_else()` handles two-way splits.
-- Use `factor(..., levels = )` to control category order.
-- Quantify missingness first, then drop only what you need to, and report it.
+- Filter out missing values with `!is.na()` so the denominator is everyone who answered.
 :::
 
 ## End of Day 1 🎉
 
 You went from zero to calculating prevalence by subgroup. Before you leave, post **one thing that worked** and **one thing to improve** in the Zoom chat (or send it privately to the instructor).
+
+Tomorrow morning we start with Lesson 5b: recoding variables and handling missing data.
 
 **Optional homework:** save your scripts and reread one you wrote today. Can you follow your own comments?
