@@ -93,3 +93,7 @@ By the end of the workshop you will be able to:
 ## Before Day 1
 Please complete the [Setup instructions](setup.qmd). Installing software takes longer than you'd think, and doing it ahead of time means we can start coding right away.
 :::
+
+---
+
+*Every effort has been made to cite sources. However, if you find something that requires attribution, please email alex dot edwards at emory dot edu for a correction or removal. Thank you.*
