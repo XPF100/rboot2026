@@ -137,17 +137,18 @@ table1(~ age + sex + bmi + bp_sys + phys_active | diabetes, data = nhanes_dm)
 
 By default, continuous variables show the **Mean (SD)** and **Median [Min, Max]**, and categorical variables show **n (%)**. An **Overall** column is added for you.
 
-Give the variables readable names with `label()`, and units with `units()`:
+Give the variables readable names with table1's `setLabel()` function inside `mutate()`, and put any units in the label text:
 
 ```{r}
-label(nhanes_dm$age) <- "Age"
-units(nhanes_dm$age) <- "years"
-label(nhanes_dm$sex) <- "Sex"
-label(nhanes_dm$bmi) <- "BMI"
-units(nhanes_dm$bmi) <- "kg/m²"
-label(nhanes_dm$bp_sys) <- "Systolic BP"
-units(nhanes_dm$bp_sys) <- "mmHg"
-label(nhanes_dm$phys_active) <- "Physically active"
+nhanes_dm <- nhanes |>
+  drop_na(diabetes) |>
+  mutate(
+    age = setLabel(age, "Age (years)"),
+    sex = setLabel(sex, "Sex"),
+    bmi = setLabel(bmi, "BMI (kg/m²)"),
+    bp_sys = setLabel(bp_sys, "Systolic BP (mmHg)"),
+    phys_active = setLabel(phys_active, "Physically active")
+  )
 
 table1(~ age + sex + bmi + bp_sys + phys_active | diabetes, data = nhanes_dm)
 ```
