@@ -9,7 +9,6 @@ Imports:
     tidyverse,
     broom,
     broom.helpers,
-    gt,
     gtsummary,
     NHANES,
     table1,

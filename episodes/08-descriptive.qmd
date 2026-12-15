@@ -19,7 +19,6 @@ subtitle: "Day 2 · 14:00 · 60 minutes (30 teaching, 30 exercises)"
 - Calculate the mean, SD, median and IQR, overall and by group.
 - Calculate counts and percentages for categorical variables.
 - Build a Table 1 with `table1()` and with `gtsummary::tbl_summary()`.
-- Format any data frame as a polished table with **gt**.
 :::
 ::::
 :::
@@ -104,13 +103,12 @@ nhanes |>
 
 ## Making a Table 1
 
-A "Table 1" describes the study population, usually split by the outcome. Copying numbers into Word by hand is slow and error-prone, so we'll let a package build it. We'll look at three:
+A "Table 1" describes the study population, usually split by the outcome. Copying numbers into Word by hand is slow and error-prone, so we'll let a package build it. We'll look at two:
 
 | Package | Best for |
 |---|---|
 | **table1** | The quickest Table 1, with very little typing |
 | **gtsummary** | Flexible Table 1s with p-values, plus regression tables |
-| **gt** | Turning *any* data frame into a polished, formatted table |
 
 ::: {.callout-caution .caution}
 ## Can't install these packages?
@@ -199,55 +197,6 @@ nhanes |>
 ```
 
 Participants with missing `diabetes` are dropped (gtsummary prints a message telling you so). We'll unpack what the p-values mean in the next lesson, where gtsummary also makes regression tables.
-
-### gt: format any table (optional)
-
-*Optional: we may show this on screen only if time is short. You can work through it later.*
-
-```{r}
-#| eval: false
-install.packages("gt")   # once, if you don't have it
-```
-
-Sometimes the table you need isn't a Table 1. It's a summary you made yourself with `group_by()` and `summarize()`. **gt** turns any data frame into a formatted table:
-
-```{r}
-library(gt)
-
-prev_table <- nhanes |>
-  drop_na(bmi_cat, diabetes) |>
-  group_by(bmi_cat) |>
-  summarize(
-    n = n(),
-    prevalence = mean(diabetes == "Yes") * 100
-  )
-
-prev_table |>
-  gt() |>
-  tab_header(
-    title = "Diabetes prevalence by BMI category",
-    subtitle = "NHANES adults"
-  ) |>
-  cols_label(
-    bmi_cat = "BMI category",
-    n = "N",
-    prevalence = "Diabetes (%)"
-  ) |>
-  fmt_number(columns = prevalence, decimals = 1)
-```
-
-Each `|>` adds one formatting step: a title, nicer column names, then rounding.
-
-gt also saves tables to Word, HTML or PNG with `gtsave()`. A gtsummary table can be turned into a gt table with `as_gt()`, so this is how you get a gtsummary Table 1 into Word:
-
-```{r}
-#| eval: false
-nhanes |>
-  select(diabetes, age, sex, bmi) |>
-  tbl_summary(by = diabetes, missing = "no") |>
-  as_gt() |>
-  gtsave("table1.docx")
-```
 
 ::: {.callout-warning .challenge icon=false}
 ## Challenge 1 (optional): Skewed or symmetric?
@@ -338,27 +287,6 @@ nhanes |>
 :::
 :::
 
-::: {.callout-warning .challenge icon=false}
-## Challenge 5 (optional): Style a table with gt
-
-Count how many people give each rating of self-rated health (`health_gen`), add the percentage, and turn it into a gt table with a title, readable column names and percentages rounded to one decimal place.
-
-::: {.callout-tip .solution collapse="true"}
-## Solution
-
-```{r}
-nhanes |>
-  drop_na(health_gen) |>
-  count(health_gen) |>
-  mutate(pct = n / sum(n) * 100) |>
-  gt() |>
-  tab_header(title = "Self-rated health") |>
-  cols_label(health_gen = "Self-rated health", n = "N", pct = "%") |>
-  fmt_number(columns = pct, decimals = 1)
-```
-:::
-:::
-
 ::: {.callout-note .keypoints icon=false}
 ## Key Points
 
@@ -366,5 +294,4 @@ nhanes |>
 - `count()` + `mutate(pct = n / sum(n) * 100)` gives percentages. Add `group_by()` for within-group percentages.
 - `table1(~ vars | group, data = )` is the quickest Table 1.
 - `gtsummary::tbl_summary()` builds a flexible Table 1 with labels, an overall column and p-values.
-- `gt()` formats any data frame, and `gtsave()` exports tables to Word.
 :::
