@@ -250,8 +250,7 @@ ggplot(active, aes(x = education, y = pct_active, fill = sex)) +
   geom_col(position = "dodge") +
   labs(x = NULL, y = "Physically active (%)", fill = "Sex",
        title = "Physical activity by education and sex") +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+  theme_minimal()
 ```
 :::
 :::

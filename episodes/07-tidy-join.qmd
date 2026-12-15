@@ -184,7 +184,7 @@ tb_long |>
 ::: {.callout-warning .challenge icon=false}
 ## Challenge 3: Plot rates over time
 
-Plot the TB rate per 100,000 over time for **Brazil, India and South Africa**, with one coloured line per country.
+Plot the TB rate per 100,000 over time for **Brazil, India and South Africa**, with one coloured line per country. (Hint: use `geom_line()`, which works like `geom_point()` but joins the points.)
 
 ::: {.callout-tip .solution collapse="true"}
 ## Solution
@@ -193,7 +193,7 @@ Plot the TB rate per 100,000 over time for **Brazil, India and South Africa**, w
 tb_rates |>
   filter(country %in% c("Brazil", "India", "South Africa")) |>
   ggplot(aes(x = year, y = rate_100k, colour = country)) +
-  geom_line(linewidth = 1) +
+  geom_line() +
   labs(x = "Year", y = "Notified TB cases per 100,000", colour = NULL,
        title = "Notified tuberculosis rates") +
   theme_minimal()
@@ -205,6 +205,8 @@ tb_rates |>
 ## Challenge 4 (stretch): Checking a join
 
 Use `anti_join()` to find any country names in `tb_country_year` that **don't** appear in `population`. Why would this matter?
+
+You'll want one row per country first. Look up the `distinct()` function in the Help pane (type `?distinct` in the Console) and try to use it. You're welcome to Google examples too: finding and adapting examples is a big part of using R.
 
 ::: {.callout-tip .solution collapse="true"}
 ## Solution

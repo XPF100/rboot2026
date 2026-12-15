@@ -330,7 +330,7 @@ nhanes |>
     missing = "no"
   ) |>
   add_p() |>
-  modify_spanning_header(all_stat_cols() ~ "**Smoked 100+ cigarettes**") |>
+  modify_spanning_header(c(stat_1, stat_2) ~ "**Smoked 100+ cigarettes**") |>
   bold_labels()
 ```
 :::
