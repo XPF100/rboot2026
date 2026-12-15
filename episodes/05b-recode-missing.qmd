@@ -71,6 +71,19 @@ nhanes <- nhanes |>
 nhanes |> count(age_group)
 ```
 
+::: {.callout-tip .callout-box}
+## `if_else()` or `ifelse()`?
+Base R has `ifelse()` (no underscore), which you'll see a lot online. It works the same way here:
+
+```{r}
+#| eval: false
+nhanes |>
+  mutate(age_group = ifelse(age >= 65, "65+", "18-64"))
+```
+
+`if_else()` is stricter: it checks that both outcomes are the same type, which catches mistakes like mixing numbers and text, and you can tell it what to do with `NA` using `missing =`. Either is fine for this workshop.
+:::
+
 ## Ordering categories with factors
 
 Notice that `count(bmi_cat)` listed the categories **alphabetically**. For ordered categories, convert to a **factor** with the levels in the order you want:
@@ -191,7 +204,7 @@ Prevalence generally climbs as BMI category increases. We'll visualize this in t
 ::: {.callout-note .keypoints icon=false}
 ## Key Points
 
-- `case_when()` recodes using ordered conditions, and `if_else()` handles two-way splits.
+- `case_when()` recodes using ordered conditions, and `if_else()` (or base R's `ifelse()`) handles two-way splits.
 - Use `factor(..., levels = )` to control category order.
 - Quantify missingness first, then drop only what you need to, and report it.
 :::
