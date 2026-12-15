@@ -72,7 +72,9 @@ tb_long |>
   summarize(total_cases = sum(cases))
 ```
 
-## `pivot_wider()`: long → wide
+## `pivot_wider()`: long → wide (optional)
+
+*Optional: we may show this on screen only if time is short. You can work through it later.*
 
 Wide format is often better for **presenting** a table. Let's show cases by sex in separate columns for South Africa in recent years:
 
@@ -141,7 +143,7 @@ These are **notified** cases, so they depend on how well each country's reportin
 :::
 
 ::: {.callout-warning .challenge icon=false}
-## Challenge 1: Tidy or not?
+## Challenge 1 (optional): Tidy or not?
 
 Look at the built-in `table2` and `table4a` (type each name into the Console). Which tidy-data rule does each one break?
 
@@ -202,7 +204,7 @@ tb_rates |>
 :::
 
 ::: {.callout-warning .challenge icon=false}
-## Challenge 4 (stretch): Checking a join
+## Challenge 4 (optional): Checking a join
 
 Use `anti_join()` to find any country names in `tb_country_year` that **don't** appear in `population`. Why would this matter?
 

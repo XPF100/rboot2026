@@ -200,7 +200,9 @@ nhanes |>
 
 Participants with missing `diabetes` are dropped (gtsummary prints a message telling you so). We'll unpack what the p-values mean in the next lesson, where gtsummary also makes regression tables.
 
-### gt: format any table
+### gt: format any table (optional)
+
+*Optional: we may show this on screen only if time is short. You can work through it later.*
 
 ```{r}
 #| eval: false
@@ -248,7 +250,7 @@ nhanes |>
 ```
 
 ::: {.callout-warning .challenge icon=false}
-## Challenge 1: Skewed or symmetric?
+## Challenge 1 (optional): Skewed or symmetric?
 
 Calculate the mean and the median of `poverty_ratio`. Then make a quick histogram. Which summary would you report, and why?
 
@@ -309,7 +311,7 @@ table1(~ age + sex + education + bmi + bp_sys + health_gen | smoke100, data = nh
 :::
 
 ::: {.callout-warning .challenge icon=false}
-## Challenge 4: Table 1 with gtsummary
+## Challenge 4 (optional): Table 1 with gtsummary
 
 Make the same table with `tbl_summary()`. Show continuous variables as mean (SD), give the rows readable labels and add p-values.
 
