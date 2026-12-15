@@ -9,7 +9,9 @@ Imports:
     tidyverse,
     broom,
     broom.helpers,
+    gt,
     gtsummary,
     NHANES,
+    table1,
     knitr,
     rmarkdown

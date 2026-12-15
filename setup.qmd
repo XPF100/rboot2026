@@ -27,10 +27,10 @@ Download the free RStudio Desktop from **<https://posit.co/download/rstudio-desk
 Open **RStudio** (not R). Copy the code below into the **Console** (the pane with the `>` prompt), press **Enter** and wait. It can take 5–10 minutes. If you're asked *"Do you want to install from sources?"*, type `no`.
 
 ```r
-install.packages(c("tidyverse", "broom", "broom.helpers", "gtsummary", "NHANES"))
+install.packages(c("tidyverse", "broom", "broom.helpers", "gtsummary", "gt", "table1", "NHANES"))
 ```
 
-**gtsummary is optional.** It's used for short demos on Day 2. If it won't install, you can still do every lesson.
+**gtsummary, gt and table1** are used for making tables in Lesson 8. If they won't install, you can still follow along by watching, and do every other lesson.
 
 ## 4. Check that everything works
 
@@ -52,7 +52,7 @@ A 403 usually means a work firewall is blocking the download. Try these in order
 
    ```r
    options(repos = c(CRAN = "https://packagemanager.posit.co/cran/latest"))
-   install.packages(c("tidyverse", "broom", "gtsummary"))
+   install.packages(c("tidyverse", "broom", "gtsummary", "gt", "table1"))
    ```
 
    To keep this setting, go to **Tools → Global Options → Packages** and change the **Primary CRAN repository**.
@@ -61,7 +61,7 @@ A 403 usually means a work firewall is blocking the download. Try these in order
 
 3. **Use a personal computer or home network** if you have one.
 
-If only **gtsummary** fails, don't worry: it's optional.
+If only **gtsummary**, **gt** or **table1** fails, you can still do every lesson except the table demos in Lesson 8.
 :::
 
 ::: {.callout-tip .callout-box}
